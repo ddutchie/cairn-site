@@ -10,22 +10,54 @@
           "anchors": [
             {
               "href": "#install",
-              "title": "Download & install"
+              "title": "1. Download & install"
+            },
+            {
+              "href": "#workspace",
+              "title": "2. Look & workspace folder"
             },
             {
               "href": "#first-project",
-              "title": "First project"
+              "title": "3. First project"
             },
             {
               "href": "#ai-endpoint",
-              "title": "AI endpoint"
+              "title": "4. Connect an AI model"
+            },
+            {
+              "href": "#tools",
+              "title": "5. Connect your tools"
+            },
+            {
+              "href": "#views",
+              "title": "6. Choose your views"
+            },
+            {
+              "href": "#voice",
+              "title": "7. Talk to Cairn"
+            },
+            {
+              "href": "#everyday",
+              "title": "8. Your first day"
+            },
+            {
+              "href": "#sync",
+              "title": "9. Cairn on your iPhone"
+            },
+            {
+              "href": "#second-computer",
+              "title": "10. A second computer"
+            },
+            {
+              "href": "#next-steps",
+              "title": "Where to next"
             }
           ],
           "head": {
             "title": "Getting Started \u2014 Cairn Docs",
-            "description": "Install Cairn, set up your workspace, and connect an AI endpoint. Get up and running in minutes.",
-            "ogDescription": "Install Cairn, set up your workspace, and connect an AI endpoint.",
-            "twitterDescription": "Install Cairn, set up your workspace, and connect an AI endpoint. Get up and running in minutes.",
+            "description": "A step-by-step guide to setting up Cairn: install, pick a workspace folder, create a project, connect an AI model and your tools, choose your views, turn on voice and sync your devices.",
+            "ogDescription": "Set up Cairn step by step: workspace, first project, AI model, tools, views, voice and syncing your devices.",
+            "twitterDescription": "Set up Cairn step by step: workspace, first project, AI model, tools, views, voice and syncing your devices.",
             "url": "https://ddutchie.github.io/cairn-site/docs/index.html"
           }
         }
