@@ -41,6 +41,16 @@ node sync-site.mjs          # regenerate
 node sync-site.mjs --check # CI gate: exit 1 if out of sync
 ```
 
+### Feature flags
+
+`docs/_flags.json` holds on/off flags (`mobile` is off until the iPhone app
+launches). Wrap content in `<!-- FLAG:name:START -->` … `<!-- FLAG:name:END -->`
+on any page; while the flag is false the sync script wraps it in an inert
+`<template data-flag="name">`, so it stays in the file but doesn't show. Give a
+`_nav.json` anchor `"flag": "name"` to hide its sidebar entry too. To launch:
+set the flag to `true`, run `node sync-site.mjs`, then remove any
+"Next release" badges inside the region that have shipped.
+
 Adding a page = one `_nav.json` entry + run the script (anchors stay with
 their page). Changing a tool = one `_tools.json` edit + run the script
 (verify against `node ../cairn/scripts/export-site-data.js` first — it diffs
@@ -62,7 +72,8 @@ script. `--check` must pass before push.
    `agent.png` shots need seeded mock data, not a live backend.
 5. Update `SITE-SYNC.md`: bump version + date, touched pages, log row.
 6. Keep mobile claims off the site until the native app ships (no App Store
-   / download language). Device Sync stays a light mention for the same
+   / download language). Mobile content goes inside a `mobile` flag region
+   (see Feature flags) so it can be written now and shown at launch. Device Sync stays a light mention for the same
    reason. Details in `SITE-SYNC.md`.
 
 ## Deploy

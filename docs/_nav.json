@@ -41,12 +41,13 @@
               "title": "8. Your first day"
             },
             {
-              "href": "#sync",
-              "title": "9. Cairn on your iPhone"
+              "href": "#second-computer",
+              "title": "9. A second computer"
             },
             {
-              "href": "#second-computer",
-              "title": "10. A second computer"
+              "href": "#iphone",
+              "title": "10. Cairn on your iPhone",
+              "flag": "mobile"
             },
             {
               "href": "#next-steps",

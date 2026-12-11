@@ -90,8 +90,7 @@
         <a href="#views" class="sidebar-anchor">6. Choose your views</a>
         <a href="#voice" class="sidebar-anchor">7. Talk to Cairn</a>
         <a href="#everyday" class="sidebar-anchor">8. Your first day</a>
-        <a href="#sync" class="sidebar-anchor">9. Cairn on your iPhone</a>
-        <a href="#second-computer" class="sidebar-anchor">10. A second computer</a>
+        <a href="#second-computer" class="sidebar-anchor">9. A second computer</a>
         <a href="#next-steps" class="sidebar-anchor">Where to next</a>
       </div>
       <div class="sidebar-section">
@@ -162,10 +161,10 @@
       <p>Pick a folder on this computer that you can find easily, like Documents. Then give the workspace a name and an icon.</p>
       <div class="callout">
         <div class="callout-title">Keep the workspace folder on this computer</div>
-        <p>The database stays local. To use Cairn on your phone or another computer, don't move the workspace into a cloud folder. Turn on Device sync instead, as described in <a href="#sync">Step 9</a>; it passes only a log of changes through the cloud folder.</p>
+        <p>The database stays local. To use Cairn on another device, don't move the workspace into a cloud folder. Turn on Device sync instead, as described in <a href="#second-computer">Step 9</a>; it passes only a log of changes through the cloud folder.</p>
       </div>
       <p>Already use Obsidian? Pick your vault folder. Cairn shows an <strong>"Obsidian vault detected"</strong> hint, lets you leave folders out, and turns the vault's top-level folders into projects. You can undo the import on the next screen. See <a href="workspace.html#vault-import">Obsidian vault import</a> for the details.</p>
-      <p><span class="badge">Next release</span> If this computer is joining a workspace you already use on another computer, choose <strong>Join a workspace from another computer</strong> on this screen instead. <a href="#second-computer">Step 10</a> walks through it.</p>
+      <p><span class="badge">Next release</span> If this computer is joining a workspace you already use on another computer, choose <strong>Join a workspace from another computer</strong> on this screen instead. <a href="#second-computer">Step 9</a> walks through it.</p>
 
       <h2 id="first-project">Step 3: Your first project</h2>
       <p>A workspace holds projects, and each project has its own notes, board and canvas. During setup you can type a project name and pick an icon, or choose <strong>Start with a sample project</strong>, which makes a <em>Getting started</em> project with a welcome note and two cards to drag around.</p>
@@ -245,29 +244,28 @@
         <li><strong>Hand work to the agent:</strong> set a code folder on a project, then spawn the Cairn Agent from a card. See <a href="agent.html">Agent Workspace</a>.</li>
       </ul>
 
-      <h2 id="sync">Step 9: Cairn on your iPhone</h2>
-      <div class="callout warning">
-        <div class="callout-title">In testing</div>
-        <p>The Cairn iPhone app is in testing and isn't in the App Store yet. These steps are here for testers.</p>
-      </div>
-      <p>Your computer and phone stay in step through a shared iCloud Drive folder. Only a log of changes (and attached images) goes through that folder. Each device keeps its own database, so nothing is merged into one shared file.</p>
+      <h2 id="second-computer">Step 9: A second computer <span class="badge">Next release</span></h2>
+      <p>Cairn keeps your computers in step through a folder that a cloud service already syncs for you, such as iCloud Drive, Dropbox or Syncthing. Only a log of changes (and attached images) goes through that folder. Each computer keeps its own database and workspace folder, so nothing is merged into one shared file.</p>
       <ol>
-        <li>Open Cairn on your iPhone. That creates its folder in iCloud Drive, <code>iCloud Drive › Cairn › sync</code>. Make sure the phone is signed in to iCloud with iCloud Drive on.</li>
-        <li>On your computer, open <strong>Settings → Device sync</strong>, choose <strong>Choose folder…</strong> and pick <code>iCloud Drive › Cairn › sync</code>. The first sync copies your whole workspace into the folder; after that only changes go through.</li>
-        <li>Back on the phone, pick your workspace from the list and connect. You can also <strong>Explore with sample data</strong> first, which stays on the phone.</li>
-      </ol>
-      <p>If two devices edit the same note before they sync, Cairn keeps the other edit as a "conflicted copy" note, so nothing is lost.</p>
-      <p><span class="badge">Next release</span> Right after you connect, the phone opens <strong>Settings → Set up Cairn</strong> once. It gathers the optional setup in one place: an AI provider and model (the phone keeps its own key, in its keychain), tools for chat, one pinned workspace tool above the tab bar, and voice.</p>
-
-      <h2 id="second-computer">Step 10: A second computer <span class="badge">Next release</span></h2>
-      <p>The same sync folder lets another computer open the workspace you already use.</p>
-      <ol>
-        <li>On the computer you already use, connect a sync folder in <strong>Settings → Device sync</strong> (see <a href="#sync">Step 9</a>) and let it finish syncing</li>
-        <li>On the new computer, make sure the same folder is available there (iCloud Drive, Dropbox or Syncthing)</li>
-        <li>Install Cairn and, on the workspace folder screen, choose <strong>Join a workspace from another computer</strong>. If Cairn is already set up there, use <strong>Join from sync folder</strong> in <strong>Settings → General</strong>.</li>
+        <li>On the computer you already use, open <strong>Settings → Device sync</strong>, choose <strong>Choose folder…</strong> and pick a folder your cloud service syncs. The first sync copies your whole workspace into it; after that only changes go through.</li>
+        <li>On the new computer, make sure the same folder is there, then install Cairn</li>
+        <li>On the workspace folder screen, choose <strong>Join a workspace from another computer</strong>. If Cairn is already set up there, use <strong>Join from sync folder</strong> in <strong>Settings → General</strong>.</li>
         <li>Choose the sync folder, pick the workspace and click <strong>Join</strong>, then pick an empty folder on this computer to keep it in</li>
       </ol>
       <p>The joined workspace gets its own folder next to any others on that computer. <strong>Settings → General</strong> lists the workspaces on the computer and switches between them.</p>
+      <p>If two devices edit the same note before they sync, Cairn keeps the other edit as a "conflicted copy" note, so nothing is lost.</p>
+
+<!-- FLAG:mobile:START --><template data-flag="mobile">
+      <!-- Turned on with "mobile": true in docs/_flags.json. Add the App Store link here at launch. -->
+      <h2 id="iphone">Step 10: Cairn on your iPhone</h2>
+      <p>The iPhone app syncs through iCloud Drive, using the same Device sync as your computers.</p>
+      <ol>
+        <li>Open Cairn on your iPhone. That creates its folder in iCloud Drive, <code>iCloud Drive › Cairn › sync</code>. Make sure the phone is signed in to iCloud with iCloud Drive on.</li>
+        <li>On your computer, open <strong>Settings → Device sync</strong>, choose <strong>Choose folder…</strong> and pick <code>iCloud Drive › Cairn › sync</code></li>
+        <li>Back on the phone, pick your workspace from the list and connect. You can also <strong>Explore with sample data</strong> first, which stays on the phone.</li>
+      </ol>
+      <p><span class="badge">Next release</span> Right after you connect, the phone opens <strong>Settings → Set up Cairn</strong> once. It gathers the optional setup in one place: an AI provider and model (the phone keeps its own key, in its keychain), tools for chat, one pinned workspace tool above the tab bar, and voice.</p>
+</template><!-- FLAG:mobile:END -->
 
       <h2 id="next-steps">Where to next</h2>
       <ul>

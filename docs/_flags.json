@@ -1,0 +1,4 @@
+{
+  "_about": "Site feature flags. A flag that is false hides every <!-- FLAG:name:START --> ... <!-- FLAG:name:END --> region (wrapped in an inert <template>, so the text stays in the file) and every _nav.json anchor with \"flag\": name. Set it to true and run node sync-site.mjs to show them.",
+  "mobile": false
+}

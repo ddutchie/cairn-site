@@ -22,6 +22,20 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.join(ROOT, "docs");
 const NAV_FILE = path.join(DOCS, "_nav.json");
+const FLAGS_FILE = path.join(DOCS, "_flags.json");
+
+// Feature flags (docs/_flags.json). A flag that is off hides every
+// <!-- FLAG:name:START --> ... <!-- FLAG:name:END --> region by wrapping it in
+// an inert <template data-flag="name">, so the text stays in the file and
+// shows again when the flag is turned on. Sidebar anchors with
+// "flag": "name" in _nav.json are left out while it's off.
+const flags = Object.fromEntries(
+  Object.entries(JSON.parse(readFileSync(FLAGS_FILE, "utf8"))).filter(([k]) => !k.startsWith("_")),
+);
+function flagOn(name) {
+  if (!(name in flags)) throw new Error(`unknown flag "${name}" (add it to docs/_flags.json)`);
+  return flags[name] === true;
+}
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -38,6 +52,7 @@ function sidebarFor(nav, pageFile) {
         const anchors =
           link.anchors ?? sec.pages?.find((p) => p.file === pageFile)?.anchors ?? [];
         for (const a of anchors) {
+          if (a.flag && !flagOn(a.flag)) continue;
           out.push(`        <a href="${a.href}" class="sidebar-anchor">${esc(a.title)}</a>`);
         }
       }
@@ -436,6 +451,32 @@ function syncViewsTable() {
     mark("docs/index.html (views table)");
   }
 }
+
+// ── Feature-flag regions ──────────────────────────────────────────────────────
+function syncFlags() {
+  const pages = [
+    ...files.map((f) => path.join("docs", f)),
+    ...readdirSync(ROOT).filter((f) => f.endsWith(".html")),
+  ];
+  const re = /<!-- FLAG:([a-z0-9-]+):START -->([\s\S]*?)<!-- FLAG:\1:END -->/g;
+  for (const rel of pages) {
+    const full = path.join(ROOT, rel);
+    const s = readFileSync(full, "utf8");
+    const next = s.replace(re, (_, name, inner) => {
+      const open = `<template data-flag="${name}">`;
+      const core = inner.startsWith(open) && inner.endsWith("</template>")
+        ? inner.slice(open.length, -"</template>".length)
+        : inner;
+      const body = flagOn(name) ? core : `${open}${core}</template>`;
+      return `<!-- FLAG:${name}:START -->${body}<!-- FLAG:${name}:END -->`;
+    });
+    if (next !== s) {
+      if (!check) writeFileSync(full, next);
+      mark(`${rel} (flags)`);
+    }
+  }
+}
+syncFlags();
 
 if (check && dirty > 0) {
   console.error(`${dirty} item(s) out of sync — run: node sync-site.mjs`);

@@ -214,11 +214,11 @@ Your note content starts here...</pre>
 
       <h2 id="portability">Portability</h2>
 
-      <h3>iCloud Drive</h3>
-      <p>Put your workspace folder inside <code>~/Library/Mobile Documents/com~apple~CloudDocs/</code> (or any subfolder within iCloud Drive) to sync across your Macs automatically. Cairn works normally with iCloud — the file watcher handles any on-demand downloads transparently.</p>
+      <h3>Keep the workspace folder on this computer</h3>
+      <p>Don't put the workspace folder itself in iCloud Drive, Dropbox or another cloud-synced folder. The database (<code>cairn.db</code>) is meant to stay local, and a cloud service copying it while Cairn writes to it can damage it.</p>
 
-      <h3>Dropbox</h3>
-      <p>Move your workspace folder into your Dropbox folder. Cairn and Dropbox sync the same files from different angles — Cairn writes, Dropbox syncs to cloud and other devices.</p>
+      <h3>Use it on another computer</h3>
+      <p>Turn on <strong>Settings → Device sync</strong> instead. It uses a separate shared folder that only holds a log of changes and attached images; each computer keeps its own database and workspace folder. See <a href="index.html#second-computer">A second computer</a> in Getting Started.</p>
 
       <h3>Git</h3>
       <p>Put your workspace folder in a git repository. The <code>.md</code> files version perfectly. Add <code>cairn.db</code> to <code>.gitignore</code> if you only want to version the markdown, or include it if you want full board state versioning (the database is binary, so diffs won't be human-readable).</p>
@@ -240,7 +240,6 @@ Your note content starts here...</pre>
       <p>Because everything is files on disk, any file backup strategy works:</p>
       <ul>
         <li>Time Machine (macOS) backs up the workspace automatically</li>
-        <li>Dropbox / iCloud provide continuous cloud backup</li>
         <li>A daily <code>cp -r my-workspace my-workspace-backup</code> is sufficient for simple use cases</li>
         <li>Git gives you a full history of note content</li>
       </ul>
