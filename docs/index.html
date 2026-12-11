@@ -5,15 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Getting Started — Cairn Docs</title>
-  <meta name="description" content="Install Cairn, set up your workspace, and connect an AI endpoint. Get up and running in minutes.">
+  <meta name="description" content="A step-by-step guide to setting up Cairn: install, pick a workspace folder, create a project, connect an AI model and your tools, choose your views, turn on voice and sync your devices.">
   <meta property="og:title" content="Getting Started — Cairn Docs">
-  <meta property="og:description" content="Install Cairn, set up your workspace, and connect an AI endpoint.">
+  <meta property="og:description" content="Set up Cairn step by step: workspace, first project, AI model, tools, views, voice and syncing your devices.">
   <meta property="og:image" content="https://ddutchie.github.io/cairn-site/assets/screenshots/og-image.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ddutchie.github.io/cairn-site/docs/index.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Getting Started — Cairn Docs">
-  <meta name="twitter:description" content="Install Cairn, set up your workspace, and connect an AI endpoint. Get up and running in minutes.">
+  <meta name="twitter:description" content="Set up Cairn step by step: workspace, first project, AI model, tools, views, voice and syncing your devices.">
   <meta name="twitter:image" content="https://ddutchie.github.io/cairn-site/assets/screenshots/og-image.png">
   <meta name="theme-color" content="#8faf6f">
   <link rel="canonical" href="https://ddutchie.github.io/cairn-site/docs/index.html">
@@ -82,9 +82,16 @@
       <div class="sidebar-section">
         <div class="sidebar-section-title">Get started</div>
         <a href="index.html" class="sidebar-link active">Getting Started</a>
-        <a href="#install" class="sidebar-anchor">Download &amp; install</a>
-        <a href="#first-project" class="sidebar-anchor">First project</a>
-        <a href="#ai-endpoint" class="sidebar-anchor">AI endpoint</a>
+        <a href="#install" class="sidebar-anchor">1. Download &amp; install</a>
+        <a href="#workspace" class="sidebar-anchor">2. Look &amp; workspace folder</a>
+        <a href="#first-project" class="sidebar-anchor">3. First project</a>
+        <a href="#ai-endpoint" class="sidebar-anchor">4. Connect an AI model</a>
+        <a href="#tools" class="sidebar-anchor">5. Connect your tools</a>
+        <a href="#views" class="sidebar-anchor">6. Choose your views</a>
+        <a href="#voice" class="sidebar-anchor">7. Talk to Cairn</a>
+        <a href="#everyday" class="sidebar-anchor">8. Your first day</a>
+        <a href="#second-computer" class="sidebar-anchor">9. A second computer</a>
+        <a href="#next-steps" class="sidebar-anchor">Where to next</a>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-section-title">Reference</div>
@@ -117,56 +124,84 @@
       </div>
 
       <h1>Getting Started</h1>
-      <p class="docs-lead">Install Cairn, choose a workspace folder, create your first project, and connect an AI endpoint. This page gets you from zero to working in a few minutes.</p>
+      <p class="docs-lead">A step-by-step walkthrough, from download to a workspace that's set up the way you like: install Cairn, pick a folder, make your first project, connect an AI model and your tools, choose your views, and (if you want) talk to Cairn and sync your other devices. Each step takes a minute or two.</p>
+
+      <div class="callout">
+        <div class="callout-title">Before you start</div>
+        <p>Some steps below are marked <span class="badge">Next release</span>. They describe setup that's built but not in a published release yet, so the version you download today may not show those screens. Everything else works in the current release.</p>
+      </div>
 
       <h2>What is Cairn?</h2>
-      <p>Cairn is a local-first project management application that runs on your machine. It combines a markdown notes editor, a kanban board, and an AI chat panel into a single desktop app. All data is stored as a SQLite database and plain <code>.md</code> files in a folder you choose — nothing is sent to external servers by Cairn itself.</p>
-      <p>Key properties:</p>
+      <p>Cairn is a local-first workspace that runs on your computer. It puts a markdown notes editor, a kanban board, an Idea Flow canvas and an AI chat panel in one desktop app. Notes are plain <code>.md</code> files and project data lives in a SQLite database, both in a folder you choose. Cairn itself sends nothing to a server: AI features talk only to the provider you set up.</p>
       <ul>
-        <li>No account or sign-up required</li>
-        <li>No cloud storage — your data stays on your machine</li>
-        <li>Works completely offline (AI features require a local or remote endpoint you configure)</li>
-        <li>Plain markdown files you can read and edit outside Cairn</li>
-        <li>Bundled MCP server for connecting external AI clients</li>
+        <li>No account or sign-up</li>
+        <li>Works offline (AI needs a local model server or a provider you configure)</li>
+        <li>Plain markdown files you can read and edit outside Cairn, including in an Obsidian vault</li>
+        <li>A built-in MCP server, so other AI agents can work in your workspace too</li>
       </ul>
 
-      <h2>System requirements</h2>
-      <ul>
-        <li>macOS 12 Monterey or later</li>
-        <li>Windows 10 or later (x64)</li>
-        <li>Linux (x64 or arm64, AppImage)</li>
-      </ul>
-
-      <h2 id="install">Download &amp; install</h2>
+      <h2 id="install">Step 1: Download &amp; install</h2>
+      <p>Cairn runs on macOS 12 Monterey or later, Windows 10 or later (x64), and Linux (x64 or arm64).</p>
       <ol>
         <li>Go to the <a href="https://github.com/ddutchie/cairn/releases" target="_blank" rel="noopener">Releases page on GitHub</a></li>
         <li>Download the installer for your platform:<br>
-          <code>.dmg</code> for macOS &nbsp;·&nbsp; <code>.exe</code> for Windows &nbsp;·&nbsp; <code>.AppImage</code> or <code>.deb</code> for Linux
+          <code>.dmg</code> for macOS &nbsp;·&nbsp; <code>.exe</code> for Windows &nbsp;·&nbsp; <code>.AppImage</code> for Linux
         </li>
-        <li>Open the installer and follow the standard install flow for your OS</li>
-        <li>Launch Cairn</li>
+        <li>Open the installer and follow your system's usual install steps</li>
+        <li>Launch Cairn. The setup walkthrough starts on its own the first time.</li>
       </ol>
 
-      <h2>First launch: choosing a workspace</h2>
-      <p>On first launch, Cairn will prompt you to choose a workspace folder. This is the root directory where all your data will live:</p>
+      <h2 id="workspace">Step 2: Look and workspace folder</h2>
+      <p>The first screens set how Cairn looks: theme (dark, light or system), text size, accent colour and note font. You can change all of these later from the quick settings icon (⚙) in the top-right corner or in <strong>Settings → General</strong>.</p>
+      <p>Next, pick your <strong>workspace folder</strong>. This is where everything lives:</p>
       <ul>
-        <li>A <code>cairn.db</code> SQLite database</li>
-        <li>A <code>notes/</code> folder containing one <code>.md</code> file per note, organised by project</li>
+        <li><code>cairn.db</code>, the database for projects, cards and settings</li>
+        <li>a <code>notes/</code> folder with one <code>.md</code> file per note, grouped by project</li>
       </ul>
-      <p>You can choose any folder — a new empty folder, an existing folder, or a folder inside iCloud Drive, Dropbox, or a git repository for automatic portability and backup.</p>
-      <p>If the folder you pick contains a <code>.obsidian</code> directory, the workspace step shows an <strong>"Obsidian vault detected"</strong> hint, and after import the wizard summarises the projects it found (with note counts) instead of asking you to create your first project from scratch. See <a href="workspace.html#vault-import">Workspace &amp; Files</a> for the full vault-import story.</p>
-      <p>First-run setup is a short walkthrough — what Cairn is, appearance (theme, text size, accent colour and note font), folder, workspace and project — then a "Ready to start" step. AI setup moved out of the first run: add a provider later in Settings → Models, or from the chat dialog that opens when you send a message without one. Projects found in your vault are listed on the project step with an undo option, and "Start with a sample project" creates a Getting started project with a welcome note and two cards. Turn the "Start the demo" switch off to skip the walkthrough; the app tour then covers search, the Agent, Automations, Insights, the Knowledge Graph and Settings.</p>
+      <p>Pick a folder on this computer that you can find easily, like Documents. Then give the workspace a name and an icon.</p>
+      <div class="callout">
+        <div class="callout-title">Keep the workspace folder on this computer</div>
+        <p>The database stays local. To use Cairn on another device, don't move the workspace into a cloud folder. Turn on Device sync instead, as described in <a href="#second-computer">Step 9</a>; it passes only a log of changes through the cloud folder.</p>
+      </div>
+      <p>Already use Obsidian? Pick your vault folder. Cairn shows an <strong>"Obsidian vault detected"</strong> hint, lets you leave folders out, and turns the vault's top-level folders into projects. You can undo the import on the next screen. See <a href="workspace.html#vault-import">Obsidian vault import</a> for the details.</p>
+      <p><span class="badge">Next release</span> If this computer is joining a workspace you already use on another computer, choose <strong>Join a workspace from another computer</strong> on this screen instead. <a href="#second-computer">Step 9</a> walks through it.</p>
 
-      <h2 id="first-project">Creating your first project</h2>
+      <h2 id="first-project">Step 3: Your first project</h2>
+      <p>A workspace holds projects, and each project has its own notes, board and canvas. During setup you can type a project name and pick an icon, or choose <strong>Start with a sample project</strong>, which makes a <em>Getting started</em> project with a welcome note and two cards to drag around.</p>
+      <p>Later, add projects with the <strong>+</strong> next to <em>Projects</em> in the left sidebar. Each new board gets five columns: Backlog, Todo, In Progress, Review and Done.</p>
+      <p>At the end of setup, leave <strong>Start the demo</strong> on for a short tour of the sidebar, board, notes, Idea Flow, chat and agent, or turn it off to go straight in. You can replay the tour from <strong>Settings → About</strong>.</p>
+
+      <h2 id="ai-endpoint">Step 4: Connect an AI model</h2>
+      <p>Chat, the editor's AI actions, Today, automations and the coding agent all use an AI provider you choose. Cairn works with any OpenAI-compatible endpoint and can also use the OpenAI Responses and Anthropic Messages APIs. API keys are kept in your system keychain, not in the workspace.</p>
+      <p>Add a provider in <strong>Settings → Models</strong>, or from the dialog that opens when you send a chat message without one. <span class="badge">Next release</span> Setup also gets its own <strong>Connect an AI model</strong> step right after your first project, with the same choices.</p>
+      <h3>A hosted provider</h3>
       <ol>
-        <li>In the left sidebar, click the <strong>+</strong> button next to <em>Projects</em></li>
-        <li>Enter a project name and choose an icon</li>
-        <li>Click <strong>Create</strong></li>
+        <li>Open <strong>Settings → Models</strong> and browse the ready-made providers (OpenAI, Anthropic, OpenRouter, Mistral and others), or add one by hand with its base URL</li>
+        <li>Paste your API key</li>
+        <li>Pick the model for chat. The coding agent can use a different one, chosen in <strong>Settings → Coding agent</strong>.</li>
       </ol>
-      <p>The project opens to its Overview. Each project has an <strong>Overview</strong> (<kbd>⌘1</kbd>), <strong>Notes</strong> (<kbd>⌘2</kbd>), <strong>Board</strong> (<kbd>⌘3</kbd>), <strong>Calendar</strong> (<kbd>⌘4</kbd>), <strong>Idea Flow</strong> (<kbd>⌘5</kbd>) and <strong>Agent</strong> (<kbd>⌘6</kbd>), with Knowledge Graph (<kbd>⌘7</kbd>), Insights (<kbd>⌘8</kbd>) and Automations (<kbd>⌘9</kbd>) alongside — plus the workspace-level <strong>Today</strong> brief, one click away in the sidebar. Usage lives in the sidebar too. The five default board columns — Backlog, Todo, In Progress, Review, Done — are created automatically.</p>
+      <h3>A model on your own computer</h3>
+      <ol>
+        <li>Start Ollama, LM Studio or llama.cpp (Cairn doesn't bundle a model engine)</li>
+        <li>In <strong>Settings → Models</strong>, use <strong>Local servers</strong> to find servers on the usual ports (11434, 1234, 8080). They're added as providers with no API key.</li>
+        <li>Pick the model to use</li>
+      </ol>
+      <p>Then open the chat panel with <kbd>⌘/</kbd> (<kbd>Ctrl+/</kbd> on Windows and Linux) and say hello. The chat can read and change your notes and board, and asks before anything risky. More in <a href="ai-chat.html">AI Chat</a>.</p>
 
-      <h3>Views and shortcuts</h3>
-      <p>Numbers follow the sidebar top to bottom; hidden views shift the rest down (change them in Settings → Sidebar &amp; views).</p>
+      <h2 id="tools">Step 5: Connect your tools</h2>
+      <p>Cairn's AI can use other apps, like GitHub, Linear or Notion, through MCP servers and connectors.</p>
+      <ol>
+        <li>Open <strong>Settings → Tools</strong> and choose <strong>Browse community</strong> to install a ready-made connector, or add your own MCP server or HTTP service</li>
+        <li>Sign in where the connector asks (many use OAuth, so there's no key to copy)</li>
+        <li>Switch on the connections you want. New ones start switched off.</li>
+        <li>Optionally, attach a tool to just one project so it only shows up there</li>
+      </ol>
+      <p><span class="badge">Next release</span> Setup gets a skippable <strong>Connect your tools</strong> step with the same <strong>Browse connectors</strong> button.</p>
+      <p>It works the other way too: <strong>Settings → Connect other agents</strong> lets Claude Desktop, Cursor, OpenCode and other MCP clients read and write your workspace. See <a href="external-tools.html">External Tools</a> and <a href="mcp.html">MCP Server</a>.</p>
+
+      <h2 id="views">Step 6: Choose your views</h2>
+      <p>Every project has an Overview and Notes. The other views (Board, Calendar, Idea Flow, Agent, People, Knowledge Graph, Insights, Automations, Usage and Today) can be hidden if you won't use them, which keeps the sidebar short. Change this any time in <strong>Settings → Sidebar &amp; views</strong>. <span class="badge">Next release</span> Setup gets a <strong>Choose your views</strong> step for this.</p>
+      <p>Numbers follow the sidebar from top to bottom, so hiding a view shifts the shortcuts below it.</p>
 <!-- VIEWS:START -->
       <table class="tool-table">
         <thead>
@@ -188,121 +223,57 @@
         </tbody>
       </table>
 <!-- VIEWS:END -->
-      <figure class="docs-screenshot">
-        <img src="../assets/screenshots/docs/project-overview.png" alt="Project overview showing Notes, Board and Flow views" onerror="this.closest('figure').style.display='none'">
-        <figcaption>The project Overview, with the Notes, Board, and Flow views available from the navigation.</figcaption>
-      </figure>
 
-      <h2>Creating a note</h2>
+      <h2 id="voice">Step 7: Talk to Cairn (optional) <span class="badge">Next release</span></h2>
+      <p>Voice mode lets you speak to the chat panel and hear the answer. It's off by default.</p>
       <ol>
-        <li>Select your project in the sidebar</li>
-        <li>Click <strong>Notes</strong> in the top nav</li>
-        <li>Click the <strong>+</strong> button to create a new note</li>
-        <li>Type in the editor — it renders markdown live in the split pane</li>
+        <li>Open <strong>Settings → Voice</strong> and turn on voice mode (setup will also offer a <strong>Talk to Cairn</strong> step)</li>
+        <li>Download the listening model. Without the natural voice model, replies use your system voice.</li>
+        <li>Open the chat and use the voice controls above the message box. It listens hands-free, or you can switch to hold to talk. Speak over Cairn to interrupt, or say "stop".</li>
       </ol>
-      <p>The note is saved as <code>notes/&lt;Project&gt;/&lt;Title&gt;.md</code> in your workspace folder immediately.</p>
+      <p>Listening and the voice both run on your computer. Only the words you say go to your AI provider, as a chat message. Cairn takes a spoken yes for routine approvals, but deletes, connectors and the shell still need a click.</p>
 
-      <h3>Editor features</h3>
+      <h2 id="everyday">Step 8: Your first day</h2>
+      <p>With setup done, these are the things most people do first:</p>
       <ul>
-        <li>Syntax highlighting for 100+ languages in fenced code blocks</li>
-        <li>Mermaid diagrams render inline — flowcharts, sequence diagrams, ER diagrams, Gantt charts, and any diagram type supported by Mermaid v11. Click the ⤢ icon on any diagram to open it full-screen.</li>
-        <li>Table of contents auto-generated from headings — click any entry to jump to that section</li>
-        <li>AI text actions on any selection: Rephrase, Summarize, Expand, Fix Grammar, Change Tone, Custom</li>
-        <li>Find inside a note with <kbd>⌘F</kbd> (Ctrl+F) — match highlighting, next/previous, match case and whole word. Global search shows excerpts around each match and understands "exact phrases" and -excluded words.</li>
-        <li>Pin notes to the top of the list</li>
-        <li>External edits to the <code>.md</code> file sync back automatically via file watcher</li>
+        <li><strong>Write a note:</strong> open <strong>Notes</strong> (<kbd>⌘2</kbd>), click <strong>+</strong> and start typing. It's saved straight away as a <code>.md</code> file. Select text for AI actions like Rephrase or Summarize. See <a href="notes-editor.html">Notes Editor</a>.</li>
+        <li><strong>Add a task:</strong> open <strong>Board</strong> (<kbd>⌘3</kbd>), click <strong>+ Add card</strong> in a column, then drag cards along as work moves. See <a href="board.html">Board</a>.</li>
+        <li><strong>Capture from anywhere:</strong> press <kbd>⌘⇧Space</kbd> (<kbd>Ctrl+Shift+Space</kbd>) in any app to save a note or card without switching to Cairn. See <a href="board.html">Board</a>.</li>
+        <li><strong>Find anything:</strong> <kbd>⌘K</kbd> opens search and the command palette.</li>
+        <li><strong>Start the day with Today:</strong> once an AI provider is set up, Today builds a morning brief from your boards, notes and connected apps. See <a href="today.html">Today</a>.</li>
+        <li><strong>Hand work to the agent:</strong> set a code folder on a project, then spawn the Cairn Agent from a card. See <a href="agent.html">Agent Workspace</a>.</li>
       </ul>
 
-      <h2>Creating a task</h2>
+      <h2 id="second-computer">Step 9: A second computer <span class="badge">Next release</span></h2>
+      <p>Cairn keeps your computers in step through a folder that a cloud service already syncs for you, such as iCloud Drive, Dropbox or Syncthing. Only a log of changes (and attached images) goes through that folder. Each computer keeps its own database and workspace folder, so nothing is merged into one shared file.</p>
       <ol>
-        <li>Select your project and click <strong>Board</strong></li>
-        <li>Click <strong>+ Add card</strong> at the top of any column</li>
-        <li>Enter a title. Optionally add a description, priority, and due date.</li>
-        <li>Press <strong>Enter</strong> or click outside to save</li>
+        <li>On the computer you already use, open <strong>Settings → Device sync</strong>, choose <strong>Choose folder…</strong> and pick a folder your cloud service syncs. The first sync copies your whole workspace into it; after that only changes go through.</li>
+        <li>On the new computer, make sure the same folder is there, then install Cairn</li>
+        <li>On the workspace folder screen, choose <strong>Join a workspace from another computer</strong>. If Cairn is already set up there, use <strong>Join from sync folder</strong> in <strong>Settings → General</strong>.</li>
+        <li>Choose the sync folder, pick the workspace and click <strong>Join</strong>, then pick an empty folder on this computer to keep it in</li>
       </ol>
-      <p>Drag cards between columns to move them through your workflow. For WIP limits, task dependencies, tags, archive, cross-project moves, and the card detail view, see the <a href="board.html">Board</a> reference.</p>
+      <p>The joined workspace gets its own folder next to any others on that computer. <strong>Settings → General</strong> lists the workspaces on the computer and switches between them.</p>
+      <p>If two devices edit the same note before they sync, Cairn keeps the other edit as a "conflicted copy" note, so nothing is lost.</p>
 
-      <h2>Using Idea Flow</h2>
-      <p>Each project has an <strong>Idea Flow</strong> view alongside Notes and Board. Idea Flow is a freeform canvas where you can arrange ideas spatially, link them to existing notes and tasks, and explore connections before committing to structure.</p>
+<!-- FLAG:mobile:START --><template data-flag="mobile">
+      <!-- Turned on with "mobile": true in docs/_flags.json. Add the App Store link here at launch. -->
+      <h2 id="iphone">Step 10: Cairn on your iPhone</h2>
+      <p>The iPhone app syncs through iCloud Drive, using the same Device sync as your computers.</p>
+      <ol>
+        <li>Open Cairn on your iPhone. That creates its folder in iCloud Drive, <code>iCloud Drive › Cairn › sync</code>. Make sure the phone is signed in to iCloud with iCloud Drive on.</li>
+        <li>On your computer, open <strong>Settings → Device sync</strong>, choose <strong>Choose folder…</strong> and pick <code>iCloud Drive › Cairn › sync</code></li>
+        <li>Back on the phone, pick your workspace from the list and connect. You can also <strong>Explore with sample data</strong> first, which stays on the phone.</li>
+      </ol>
+      <p><span class="badge">Next release</span> Right after you connect, the phone opens <strong>Settings → Set up Cairn</strong> once. It gathers the optional setup in one place: an AI provider and model (the phone keeps its own key, in its keychain), tools for chat, one pinned workspace tool above the tab bar, and voice.</p>
+</template><!-- FLAG:mobile:END -->
+
+      <h2 id="next-steps">Where to next</h2>
       <ul>
-        <li>Double-click the canvas to create an idea node</li>
-        <li>Drag from any node handle to create an edge between nodes</li>
-        <li>Drag notes or tasks from the sidebar panel onto the canvas to create reference nodes</li>
-        <li>Right-click any node to promote it to a board task, summarise its upstream subgraph with AI, or delete it</li>
-        <li>Click <strong>Auto-layout</strong> in the toolbar to arrange nodes automatically</li>
-      </ul>
-      <p>For the full reference — node types, group nodes, AI Summary, MCP tools, and keyboard shortcuts — see <a href="idea-flow.html">Idea Flow</a>.</p>
-
-      <h2>Running a coding agent</h2>
-      <p>The <strong>Agent</strong> view (<kbd>⌘6</kbd> with the default view order) supports two modes — the built-in Cairn Agent, which runs on Cairn's own agent engine, and external CLI binaries like Claude Code or OpenCode.</p>
-
-      <h3>Using the built-in Cairn Agent</h3>
-      <ol>
-        <li>Open the project Overview and set a <strong>code directory</strong> — the folder the agent will read and write</li>
-        <li>Open a task card on the Board and click <strong>Spawn Agent → Cairn Agent</strong>, or go to the Agent view, click <strong>+</strong>, and choose <strong>Cairn Agent</strong></li>
-        <li>Enter a prompt (pre-filled from the card if spawned from one) and confirm</li>
-      </ol>
-      <p>The agent streams tool activity as live chips in the chat. It reads files, writes code, runs commands, and keeps your board and notes updated automatically. The agent supports dynamic Plan and Execute modes and interactive confirmations for modifying actions. No extra setup — it uses the AI endpoint you configured in <strong>Settings → AI → Chat</strong>.</p>
-
-      <h3>Using an external agent binary</h3>
-      <ol>
-        <li>Go to <strong>Settings → AI → Coding Agents</strong> and add an agent — give it a name, the path to the binary (e.g. <code>/usr/local/bin/opencode</code>), and any args</li>
-        <li>Open the project Overview and set a <strong>code directory</strong></li>
-        <li>Open a task card on the Board and click <strong>Spawn Agent</strong>, or go to the Agent view and click <strong>+</strong></li>
-      </ol>
-      <p>The agent runs in a live xterm.js terminal. Browse files in the tree, open and edit them in the editor, and review changes in the <strong>Diff</strong> tab — all without leaving the view.</p>
-      <p>For the full reference see <a href="agent.html">Agent Workspace</a>.</p>
-
-      <h2 id="ai-endpoint">Connecting an AI endpoint</h2>
-      <p>Cairn works with any OpenAI-compatible API endpoint, and can also talk to the OpenAI Responses and Anthropic Messages APIs — each saved provider picks its protocol, and the picker shows which ones your provider offers for the chosen model. You can use a remote service or a model server you run yourself. Cairn does not bundle its own LLM engine (removed in 3.0.4): run Ollama, LM Studio or llama.cpp yourself and add it as a local server.</p>
-
-      <h3>Using a local server (Ollama, LM Studio, llama.cpp)</h3>
-      <ol>
-        <li>Start your local server (Ollama, LM Studio or llama.cpp)</li>
-        <li>Open <strong>Settings → AI → Chat → Local servers</strong> and let Cairn detect servers on the usual ports (11434, 1234, 8080) — they are registered as saved providers, with no API key needed for localhost</li>
-        <li>Pick the model to use for chat, the agent and inline AI</li>
-      </ol>
-
-      <h3>Using OpenAI</h3>
-      <ol>
-        <li>Open <strong>Settings → AI → Chat</strong></li>
-        <li>Set the endpoint to <code>https://api.openai.com</code></li>
-        <li>Enter your OpenAI API key</li>
-        <li>Choose a model (e.g. <code>gpt-4o</code>)</li>
-      </ol>
-
-      <h3>Using Ollama (local, no API key)</h3>
-      <ol>
-        <li>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> and pull a model: <code>ollama pull llama3.2</code></li>
-        <li>In Cairn, go to <strong>Settings → AI → Chat</strong></li>
-        <li>Set endpoint to <code>http://localhost:11434</code></li>
-        <li>Leave the API key blank</li>
-        <li>Enter the model name, e.g. <code>llama3.2</code></li>
-      </ol>
-
-      <h3>Using LM Studio (local, no API key)</h3>
-      <ol>
-        <li>Open LM Studio and start the local server (default: port 1234)</li>
-        <li>In Cairn, set endpoint to <code>http://localhost:1234</code></li>
-        <li>Leave the API key blank</li>
-        <li>Enter the model name shown in LM Studio</li>
-      </ol>
-
-      <p>During first-run setup you can also install a ready-made provider from the community preset gallery (OpenRouter, Ollama, Mistral and friends) — keyless providers install in one tap; others ask for your API key, which is stored in your OS keychain.</p>
-
-      <p>Once configured, open the chat panel with <kbd>⌘/</kbd> (macOS) or <kbd>Ctrl+/</kbd> (Windows/Linux) and send your first message.</p>
-
-      <h2>Quick capture and the command palette</h2>
-      <p>Press <kbd>⌘⇧Space</kbd> (Ctrl+Shift+Space on Windows/Linux) from any app, or choose <strong>Quick capture…</strong> in the tray menu, to bring up a small dialog that adds a card to a project's Backlog (or To Do) or creates a note. <kbd>⇧↵</kbd> saves and keeps the dialog open for the next item. Inside Cairn, <kbd>⌘K</kbd> opens the command palette for search and navigation.</p>
-
-      <h2>Customising the app</h2>
-      <p>Theme and font size are available from the <strong>quick settings</strong> icon (⚙) in the top-right corner of every view — no need to open Settings. You can also find them in <strong>Settings → General</strong>:</p>
-      <ul>
-        <li><strong>Theme</strong> — Dark, Light, or System (follows your OS preference)</li>
-        <li><strong>Accent colour</strong> — ten curated presets (Sage Moss, Cairn Teal, Terracotta, Amber Gold, Obsidian Indigo, Slate Blue, Rust Coral, Deep Plum, Pine Green, Copper Bronze), each tuned for light and dark, applied across the whole app. Your choice persists and even tints the launch splash.</li>
-        <li><strong>Font size</strong> — scale the UI from XS to XL. The preference persists across sessions.</li>
-        <li><strong>Note font</strong> — Sans (default), Serif or Mono for note text; the editor, preview and PDF exports all follow it while the UI chrome stays on the system font.</li>
-        <li><strong>Chat theme</strong> — re-skin the chat surface with built-in themes (Default, Paper, Terminal, Midnight, Aurora) or community themes.</li>
+        <li><a href="workspace.html">Workspace &amp; Files</a>: the folder layout, frontmatter and Obsidian vaults</li>
+        <li><a href="ai-chat.html">AI Chat</a>: providers, approvals, slash commands and subagents</li>
+        <li><a href="automations.html">Automations</a>: scheduled agent runs on your notes and board</li>
+        <li><a href="people.html">People</a>: the people you work with, their meetings and 1:1s</li>
+        <li><a href="../changelog.html">Changelog</a>: what's new in each release</li>
       </ul>
 
 <!-- PAGENAV:START -->
