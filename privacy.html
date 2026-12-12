@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Cairn</title>
+  <meta name="description" content="What the Cairn app and website store, and what they send to other services.">
+  <meta property="og:title" content="Privacy Policy — Cairn">
+  <meta property="og:description" content="What the Cairn app and website store, and what they send to other services.">
+  <meta property="og:image" content="https://ddutchie.github.io/cairn-site/assets/screenshots/og-image.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ddutchie.github.io/cairn-site/privacy.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy — Cairn">
+  <meta name="twitter:description" content="What the Cairn app and website store, and what they send to other services.">
+  <meta name="twitter:image" content="https://ddutchie.github.io/cairn-site/assets/screenshots/og-image.png">
+  <meta name="theme-color" content="#8faf6f">
+  <link rel="canonical" href="https://ddutchie.github.io/cairn-site/privacy.html">
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // Set theme before paint to avoid flash
+    (function () {
+      try {
+        var s = localStorage.getItem('cairn-site-theme');
+        var t = s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/icon.png" alt="Cairn icon" class="nav-logo-img">
+        Cairn
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="docs/index.html">Docs</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/ddutchie/cairn" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" aria-pressed="false" title="Toggle light/dark">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="https://github.com/ddutchie/cairn/releases" class="btn btn-primary btn-sm">Download</a>
+        <button class="nav-toggle" aria-label="Toggle menu" id="nav-toggle">
+          <div class="hamburger"><span></span><span></span><span></span></div>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="index.html#features">Features</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/ddutchie/cairn" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/ddutchie/cairn/releases">Download</a>
+    </nav>
+  </header>
+
+  <main class="docs-content" style="max-width: 720px; margin-inline: auto; padding: 64px 24px 96px;">
+    <h1>Privacy Policy</h1>
+    <p class="docs-lead">Last updated 12 December 2026</p>
+
+    <p>This policy covers the Cairn desktop app for macOS, Windows and Linux, and the Cairn website. It describes Cairn 3.3.7 and later; earlier versions may not have every control mentioned here.</p>
+
+    <h2>The short version</h2>
+    <p>Cairn has no accounts, analytics, advertising or crash reporting. Your notes and projects are stored on your computer, and we do not receive them. Data leaves your computer when the app makes the connections described below, several of which happen only if you turn a feature on.</p>
+
+    <h2>What stays on your computer</h2>
+    <ul>
+      <li>Notes, as Markdown files in your workspace folder.</li>
+      <li>Projects, tasks, people, meetings, chat history and usage figures, in a local database.</li>
+      <li>API keys and sign-in tokens, encrypted using your operating system's secure storage.</li>
+      <li>Search indexing and voice recognition, which run on your computer. Cairn uses the microphone only for voice mode, and your audio is not sent to anyone.</li>
+    </ul>
+
+    <h2>AI providers</h2>
+    <p>AI features send data to the provider you choose and set up. This can include your messages, attached files, and the notes, tasks, people and code that the assistant reads. The provider handles it under its own terms and privacy policy.</p>
+    <ul>
+      <li>By default, Cairn asks before the first request to each cloud provider. You can review this in Settings → AI → Privacy.</li>
+      <li>A note tagged <code>no-ai</code> is left out of what Cairn gives to AI, including through its MCP server.</li>
+      <li>A model running on your computer or local network keeps the data there.</li>
+      <li>Automations you set up can send data to your provider on a schedule, while you are not at the computer.</li>
+    </ul>
+
+    <h2>Agents, connectors and web content</h2>
+    <ul>
+      <li><strong>Coding agent:</strong> it can run commands and fetch web pages, which may send data to other servers. Command-line agents from other companies that you run inside Cairn follow their own privacy policies.</li>
+      <li><strong>Connectors:</strong> services you connect receive the requests made to them, including any data in those requests, and your credentials for that service.</li>
+      <li><strong>MCP server:</strong> other AI tools you connect to Cairn can read and change your workspace. What they read is handled by those tools and their providers.</li>
+      <li><strong>Links and images:</strong> adding a link preview, or viewing a note with an image hosted online, contacts the site that hosts it.</li>
+    </ul>
+
+    <h2>Sync</h2>
+    <p>Sync is off unless you set it up. It copies workspace data to a place you choose: a shared folder (handled by whichever service syncs that folder), your Dropbox, or your own S3-compatible storage bucket. With Dropbox, Cairn can access its own app folder and your account information. We do not receive the synced data.</p>
+
+    <h2>Connections the app makes to run</h2>
+    <p>The services below receive your IP address and standard request details.</p>
+    <ul>
+      <li><strong>GitHub:</strong> the app checks for updates when it starts and every few hours, and downloads them automatically. It also loads community catalogs of connectors, providers, themes and similar items.</li>
+      <li><strong>models.dev:</strong> information about AI models, such as prices and logos.</li>
+      <li><strong>Hugging Face and PyPI:</strong> the search and voice model files, downloaded when you turn those features on.</li>
+      <li><strong>Google:</strong> on Windows and Linux, the spell checker may download dictionaries.</li>
+    </ul>
+
+    <h2>The website</h2>
+    <p>The website at <code>ddutchie.github.io/cairn-site</code> has no forms, analytics or tracking cookies. It saves your light or dark theme in your browser's local storage. It is hosted on GitHub Pages, which logs visitor IP addresses, loads typefaces from Google Fonts, and fetches release notes and the connector list from GitHub.</p>
+
+    <h2>Keeping and deleting data</h2>
+    <p>Your data stays on your computer, and in any sync location you chose, until you delete it. Uninstalling Cairn may not remove your workspace folders, app settings or downloaded models, so delete those yourself. Data already sent to another service is subject to that service's policy.</p>
+
+    <h2>Your rights</h2>
+    <p>Depending on where you live, you may have the right to access, correct or delete personal data, or to complain to a data protection authority. We do not hold your app data, so for data sent to a provider, contact that provider. If you record information about other people in Cairn, you are responsible for handling it lawfully.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, we will update this page and the date above.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy can be raised as an <a href="https://github.com/ddutchie/cairn/issues" target="_blank" rel="noopener">issue on GitHub</a>. Issues are public, so do not include personal information.</p>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/icon.png" alt="Cairn icon" class="nav-logo-img" style="width: 22px; height: 22px;">
+          Cairn
+        </a>
+
+        <div class="footer-links">
+          <a href="docs/index.html">Docs</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="https://github.com/ddutchie/cairn" target="_blank" rel="noopener">GitHub</a>
+          <a href="privacy.html">Privacy</a>
+        </div>
+
+        <p class="footer-built">Built with Cairn</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
