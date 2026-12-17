@@ -90,6 +90,7 @@
         <a href="#local-databases" class="sidebar-anchor">Local Databases</a>
         <a href="#portability" class="sidebar-anchor">Portability</a>
         <a href="#managing-projects" class="sidebar-anchor">Managing projects</a>
+        <a href="#project-links" class="sidebar-anchor">Project links</a>
         <a href="notes-editor.html" class="sidebar-link">Notes Editor</a>
         <a href="board.html" class="sidebar-link">Board</a>
         <a href="ai-chat.html" class="sidebar-link">AI Chat</a>
@@ -218,7 +219,8 @@ Your note content starts here...</pre>
       <p>Don't put the workspace folder itself in iCloud Drive, Dropbox or another cloud-synced folder. The database (<code>cairn.db</code>) is meant to stay local, and a cloud service copying it while Cairn writes to it can damage it.</p>
 
       <h3>Use it on another computer</h3>
-      <p>Turn on <strong>Settings → Device sync</strong> instead. It uses a separate shared folder that only holds a log of changes and attached images; each computer keeps its own database and workspace folder. See <a href="index.html#second-computer">A second computer</a> in Getting Started.</p>
+      <p>Turn on <strong>Settings → Device sync</strong> instead. It uses a separate shared folder that only holds a log of changes and attached images; each computer keeps its own database and workspace folder. See <a href="index.html#second-computer">A second computer</a> in Getting Started. Besides a shared folder, a workspace can sync through your own S3-compatible bucket (Cloudflare R2, Backblaze B2, Supabase Storage, Amazon S3 or MinIO): choose <strong>Add a bucket</strong>, pick the service and paste the bucket name and an access key. Cairn checks it can read and write before it keeps the keys in this computer's keychain. Dropbox sign-in is also built in and turns on once Cairn's Dropbox app is registered.</p>
+      <p>Under <strong>Settings → Device sync → Projects on this computer</strong> you choose which projects each computer keeps, including ones that only exist on your other devices. Untick one and Cairn removes it from this computer only (its folder goes to the trash) once it has checked your other devices already have everything in it. People, teams, meetings and your writing style stay on computers that sync every project.</p>
 
       <h3>Git</h3>
       <p>Put your workspace folder in a git repository. The <code>.md</code> files version perfectly. Add <code>cairn.db</code> to <code>.gitignore</code> if you only want to version the markdown, or include it if you want full board state versioning (the database is binary, so diffs won't be human-readable).</p>
@@ -234,7 +236,18 @@ Your note content starts here...</pre>
         <li><strong>Export as Markdown</strong> — export the whole project as a single document (metadata, board grouped by column, and all notes, folder-sorted).</li>
         <li><strong>Code directory</strong> — the folder the coding agent reads and writes, set in <strong>Project Settings</strong> (also reachable from the gear in the Agent view). Type or paste a path, click <strong>Browse</strong> to pick a folder, or clear it entirely — no need to leave the coding workspace.</li>
       </ul>
-      <p>Merging is the clean way to consolidate duplicate or overlapping projects — for example, two projects that ended up with the same name.</p>
+      <p>Merging is the clean way to consolidate duplicate or overlapping projects — for example, two projects that ended up with the same name. Merging also moves the project's note templates, and the dialog says how many.</p>
+      <ul>
+        <li><strong>Archive and restore</strong> — archived projects keep their notes folder and leave the sidebar. The projects list shows them under <strong>Archived</strong>, where one click restores a project. You can also archive or restore from <strong>Project settings</strong> and the bottom of the Overview.</li>
+        <li><strong>Delete</strong> — from the project's right-click menu, <strong>Project settings</strong> or the bottom of the Overview. Type the project's name to confirm. Its notes and tasks are removed and its notes folder goes to the system trash, unless another project (an archived one included) uses the same folder.</li>
+        <li><strong>Rename</strong> is also on the project name at the top of Overview and in <strong>Project settings</strong>. Enter saves, Escape cancels, and a name another project in the workspace already uses (ignoring case) is refused.</li>
+      </ul>
+
+      <h3 id="project-links">Project links</h3>
+      <p>The Overview keeps a list of links for the project: Slack channels, Confluence spaces, Jira projects, GitHub repositories or any site. Cairn recognises the supported ones and offers to import links already written in the project description. Links sync across your computers, appear in Markdown exports and give agents a starting point when they look for project material (an agent reads them with <code>get_context</code>). The Overview's <strong>Tools</strong> row shows the connectors that are on first and how many are on in all; the <strong>+N</strong> chip opens the full list, where you can switch tools on or off, with <strong>Enable all</strong> and <strong>Disable all</strong>. A long project description shows three lines with <strong>Show more</strong>.</p>
+
+      <h3>Workspaces on this computer</h3>
+      <p><strong>Settings → General</strong> lists every workspace folder you've opened on this computer, with <strong>Switch</strong> to go back to one without picking its folder again and <strong>Open folder</strong> for another. Each workspace keeps its own folder and database.</p>
 
       <h2>Backup strategy</h2>
       <p>Because everything is files on disk, any file backup strategy works:</p>

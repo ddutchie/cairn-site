@@ -242,7 +242,7 @@ squashfs-root/resources/app.asar.unpacked/dist-mcp/cairn-mcp-linux-x64</pre>
       <p>All write operations trigger a notification — this includes notes, tasks, projects and Idea Flow tools.</p>
 
       <h2 id="tool-ref">Tool reference</h2>
-      <p>The Cairn MCP server exposes 21 tools. Since v3.1.3 the toolset is consolidated: one tool per intent, with options (<code>mode</code>, <code>filter</code>, <code>action</code>, <code>type</code>) in place of near-duplicate tools. The server also exposes two read-only MCP resources, <code>cairn://workspaces</code> and <code>cairn://projects</code>.</p>
+      <p>The Cairn MCP server exposes 26 tools. Since v3.1.3 the toolset is consolidated: one tool per intent, with options (<code>mode</code>, <code>filter</code>, <code>action</code>, <code>type</code>) in place of near-duplicate tools. The server also exposes two read-only MCP resources, <code>cairn://workspaces</code> and <code>cairn://projects</code>.</p>
       <div class="callout">
         <div class="callout-title">Upgrading from older versions</div>
         <p>Before v3.1.3 there were 54 tools with names such as <code>get_cairn_context</code>, <code>get_note</code>, <code>update_task</code>, <code>list_ready_tasks</code>, <code>claim_task</code> and <code>add_task_progress</code>. Those names no longer exist. If you have saved prompts or skills that mention them, switch to the tools below (for example <code>get_context</code>, <code>get_item</code>, <code>update_tasks</code>, <code>search_tasks</code> with <code>filter: "ready"</code>, and <code>task_progress</code>). The dashboard tools were removed along with dashboards.</p>
@@ -259,6 +259,20 @@ squashfs-root/resources/app.asar.unpacked/dist-mcp/cairn-mcp-linux-x64</pre>
           <tr><td><code>get_item</code></td><td>Read</td><td>Full content of a note or task card by <code>id</code> — the type is detected from the id.</td></tr>
           <tr><td><code>search_notes</code></td><td>Read</td><td>Find notes. <code>mode</code> is <code>keyword</code> (default) or <code>semantic</code> (meaning-based, local embeddings). An empty <code>query</code> lists notes, newest first. <code>type: "template"</code> lists note templates. Optional <code>projectId</code>, <code>folder</code>, <code>tag</code>, <code>updatedAfter</code>, <code>limit</code> (default 10) and <code>offset</code>.</td></tr>
           <tr><td><code>search_tasks</code></td><td>Read</td><td>Find task cards. <code>mode</code> is <code>keyword</code> (default) or <code>semantic</code>. <code>filter</code>: <code>ready</code> (unblocked, not done), <code>overdue</code>, or <code>due</code> (due within <code>dueWithinDays</code>, default 7, including overdue). Also <code>projectId</code>, <code>columnType</code>, <code>assignee</code>, <code>tag</code>, <code>limit</code>. An empty <code>query</code> lists all matching.</td></tr>
+        </tbody>
+      </table>
+<!-- TABLE:END -->
+
+      <h3>Questions and maths</h3>
+<!-- TABLE:START:Questions and maths -->
+      <table class="tool-table">
+        <thead>
+          <tr><th>Tool</th><th>Read / Write</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>get_db_schema</code></td><td>Read</td><td>The tables and columns <code>query_db</code> can read (notes, tasks, board columns, projects, tags, people, teams, meetings), with row counts and tips on how they join. Call it once before writing a query.</td></tr>
+          <tr><td><code>query_db</code></td><td>Read</td><td>Run one read-only SQLite <code>SELECT</code> (or <code>WITH … SELECT</code>) over those tables and get <code>columns</code>, <code>rows</code> and <code>rowCount</code> back: 50 rows by default, 500 at most. Best for counts, totals, groupings and date ranges across many notes or tasks in one call. Writes are refused, only the listed tables can be read, and notes tagged #no-ai (and private persona notes) never appear. <code>near</code> (<code>text</code>, optional <code>kind</code> of <code>notes</code> or <code>tasks</code>, optional <code>k</code>) searches by meaning first and lets the query read the closest matches as <code>near_notes</code> or <code>near_tasks</code>; it needs the embeddings runtime.</td></tr>
+          <tr><td><code>calculate</code></td><td>Read</td><td>Evaluate an arithmetic expression exactly (rational arithmetic, no floating-point drift): <code>+ - * / // ^ %</code>, parentheses, <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>avg</code>, <code>sqrt</code>, <code>pi</code> and more. Optional <code>decimals</code> sets the places a non-terminating answer is rounded to.</td></tr>
         </tbody>
       </table>
 <!-- TABLE:END -->
@@ -375,6 +389,8 @@ squashfs-root/resources/app.asar.unpacked/dist-mcp/cairn-mcp-linux-x64</pre>
         <tbody>
           <tr><td><code>codebase_reindex</code></td><td>Write</td><td>Scan and semantic-index a codebase <code>folder</code> (absolute path). Updates the SQLite cache of file paths, classes, functions, methods, docstrings and call dependencies. Unchanged files are skipped; <code>force: true</code> re-parses everything.</td></tr>
           <tr><td><code>codebase_query</code></td><td>Read</td><td>Query the codebase index. <code>action</code>: <code>search</code> (symbols by name or docstring; optional <code>folder</code>, <code>limit</code>), <code>definition</code> (a symbol's signature, lines and docstring), <code>references</code> (callers and callees), <code>file</code> (every symbol in a file, <code>query</code> is the absolute path).</td></tr>
+          <tr><td><code>codebase_map</code></td><td>Read</td><td>Map of an indexed codebase, built from its imports and git history. Start here before broad searches. <code>action</code>: <code>overview</code> (the main parts, which parts use which, health findings and how much is described), <code>part</code> (one part’s files with metrics and descriptions), <code>file</code> (a file’s imports, importers, history and description), <code>path</code> (the shortest import chain between two files) and <code>findings</code> (every hotspot, import cycle, large file, hub and file nothing imports).</td></tr>
+          <tr><td><code>codebase_annotate</code></td><td>Write</td><td>Save a one-sentence description of a part or file of the codebase map, so later sessions and people understand it at a glance. A description a person wrote is kept unless the file changed shape. Shown (and editable) in the Architecture tab.</td></tr>
         </tbody>
       </table>
 <!-- TABLE:END -->

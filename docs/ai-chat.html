@@ -97,6 +97,9 @@
         <a href="#slash-commands" class="sidebar-anchor">Slash commands</a>
         <a href="#external-tools" class="sidebar-anchor">External tools</a>
         <a href="#endpoints" class="sidebar-anchor">Supported endpoints</a>
+        <a href="#note-answers" class="sidebar-anchor">Answers from notes</a>
+        <a href="#voice" class="sidebar-anchor">Voice mode</a>
+        <a href="#ai-privacy" class="sidebar-anchor">AI privacy</a>
         <a href="agent.html" class="sidebar-link">Agent Workspace</a>
         <a href="idea-flow.html" class="sidebar-link">Idea Flow</a>
         <a href="knowledge-graph.html" class="sidebar-link">Knowledge Graph</a>
@@ -157,7 +160,8 @@
       <p>The chat composer accepts image and PDF attachments alongside text. The attach button adapts to the selected model: models known (via models.dev) to accept images keep the image option, models that accept PDFs receive the raw bytes losslessly, and models that only take images get a PDF rasterized (up to 8 pages) into image parts so the file still arrives. The attach button is hidden for models known not to accept any attachments, and everything falls back gracefully offline. The coding agent's input accepts the same attachments — images and PDFs are staged, serialized, and sent with the prompt through the agent loop.</p>
 
       <h2 id="threads">Thread history</h2>
-      <p>A History button in the chat header lists your recent threads for the project, each titled from its first message. Select any thread to resume it. Threads can be renamed (a renamed title sticks), deleted individually, or cleared in bulk. Deleting the active thread starts a fresh one automatically, and a chat with a reply still running can't be deleted until you stop it. Chats with a running reply or unseen answers are pinned under <strong>Live chats</strong> in the sidebar, and a thread keeps running in the background if you switch away mid-turn. A session switcher in the sidebar and chat header lists your chat, coding and terminal sessions per project.</p>
+      <p>A History button in the chat header lists your recent threads for the project, each titled from its first message. Select any thread to resume it. Threads can be renamed (a renamed title sticks), deleted individually, or cleared in bulk. Deleting the active thread starts a fresh one automatically, and a chat with a reply still running can't be deleted until you stop it. Chats are titled automatically after the first reply, using the chat's own model (a name you set yourself is kept). Chats with a running reply or unseen answers are pinned under <strong>Live chats</strong> in the sidebar, and a thread keeps running in the background if you switch away mid-turn. A session switcher in the sidebar and chat header lists your chat, coding and terminal sessions per project.</p>
+      <p>The sidebar can group a project's chats and coding sessions by topic: turn it on with the shapes button next to the <strong>Conversations</strong> search. Cairn groups them using the semantic index, names each group from the words its conversations share, and files new conversations under the closest group without reshuffling the list. Conversations that fit no group sit under <strong>Other</strong>; the refresh button regroups from scratch, and the pencil renames a group (clear the name to have Cairn name it again). It needs embeddings on and at least 8 indexed conversations in the project. Searching conversations also looks inside them: matches in message text appear under <strong>In messages</strong>, and opening one scrolls to that message. Global search (<kbd>⌘K</kbd>) finds chats and coding sessions too, through a <strong>Chats</strong> filter.</p>
       <p>You can also ask the AI itself — "what did we decide about the export format last week?" — and it searches your earlier chats and coding sessions in the same workspace (<code>search_sessions</code>) and reads the exact messages (<code>read_session</code>). With embeddings turned on in Settings, matches are found by meaning, so a question can find a session that used different words; without embeddings it searches by words.</p>
       <p>Each conversation is saved as a session log on disk, so it resumes exactly as you left it — including tool results, subagent traces and the model's reasoning — after restarts and updates. Images you paste are saved with the chat. Sessions you haven't used for 90 days are cleaned up. <code>/archive-chat</code> writes a short AI summary of the conversation to a project note (or the raw transcript if AI isn't configured).</p>
 
@@ -167,6 +171,24 @@
       <h2 id="subagents">Subagents</h2>
       <p>Turn on <strong>Subagents</strong> (Settings → AI → Chat, or the in-chat gear popover) to route a conversation through a dispatcher that delegates research and writing to focused child agents. It is cheaper on long, tool-heavy tasks and adds overhead on quick questions. Each running sub-agent appears as an inline block you can expand to "step into" — its instruction, streamed findings, and tool calls — and the trace persists in thread history.</p>
 
+      <h2 id="note-answers">Answers from your notes</h2>
+      <p>Questions about your own notes are answered from them, with sources. The chat searches your notes first and puts a link after each sentence it took from one. Each source shows as a small numbered chip with a <strong>Sources</strong> list under the reply. Hover a chip to see the passage the reply used; click it to open the note at that section, which flashes briefly. A chip is marked when the reply cited a note it never searched or opened, and greyed out when the note no longer exists. Links point at the note itself, so renaming it doesn't break them. Note search (in chat and over MCP) returns the matching passage and its heading instead of the note's first line, and finds notes by meaning when embeddings are on (the setup's <strong>Let chat search your notes</strong> switch downloads the small search model and indexes your notes on this computer).</p>
+      <p>A link to a note or task in another project opens in place, in a window that says which project it belongs to, so your chat stays where you left it; <strong>Open in &lt;project&gt;</strong> switches there.</p>
+
+      <h2 id="propose-tasks">Making tasks from chat</h2>
+      <p>When you ask chat to make tasks, it shows them as a preview under its reply instead of creating them straight away. Edit or untick any of them; nothing is created until you press <strong>Create</strong>, and a preview you created or dismissed stays that way after a reload. Automations and coding sessions still create tasks directly. The due date and priority pickers are the same ones the board uses.</p>
+
+      <h2 id="voice">Voice mode</h2>
+      <p>Voice mode (off by default; turn it on in <strong>Settings → Voice</strong>) lets you talk to the chat panel and hear the answer. It listens hands-free, or you can switch to hold to talk; speaking over Cairn stops it and saying "stop" cancels the reply. While you talk, an animated pill replaces the text box; click it to cut Cairn off. Switch to another app during a conversation and a small see-through window in the bottom-right of your screen shows the pill and what you and Cairn say.</p>
+      <ul>
+        <li>What you say is written down by Moonshine on your computer. Replies are read in a natural voice downloaded once: on a Mac with Apple silicon it is Phonon (25 English voices, run on the Neural Engine); on Windows, Linux and Intel Macs it is a faster Kokoro (a larger download). Each voice says whether it's female or male. Without it, replies use your system voice.</li>
+        <li>Cairn asks the model to answer out loud in complete spoken sentences, so replies are read in full; only a very long one ends with "The rest is in the thread."</li>
+        <li>Routine approvals are read aloud and take a spoken yes; deletes, connectors and the shell still need a click. Secrets such as API keys, passwords and one-time codes are never spoken. Names, dates, versions, units and the like are said as people say them, and a person's <strong>Say it as</strong> field fixes a name. The computer stays awake while you talk (you can turn that off). Replies also get a <strong>Read aloud</strong> button.</li>
+      </ul>
+
+      <h2 id="ai-privacy">AI privacy</h2>
+      <p>The first time Cairn would send your notes to a new cloud AI provider, it asks you, once per provider, and remembers <strong>Allow</strong>; local servers on your computer or network never ask. <strong>Settings → AI → Privacy</strong> turns the question off, lists the providers you've allowed, allows one ahead of time and removes one. An automation running while you're away can only use a provider you've already allowed. Notes tagged <code>#no-ai</code> are left out of everything AI reads (see <a href="notes-editor.html#no-ai">Never send a note to AI</a>).</p>
+
       <h2 id="approvals">Approvals</h2>
       <p>An <strong>approvals picker</strong> under the chat input controls what chat asks before running. The choice is saved and also applies to the note editor's inline AI.</p>
       <ul>
@@ -174,6 +196,7 @@
         <li><strong>External approve</strong> — Cairn tools, deletes included, always run; only connector calls (MCP servers and HTTP services) ask.</li>
         <li><strong>Allow everything</strong> — never asks.</li>
       </ul>
+      <p>Changing the picker applies to the next tool call in the current turn, including running subagents, rather than waiting for the next message; cards already waiting still need an answer.</p>
       <p>Approval cards show what will run: for Cairn items the names rather than raw ids (e.g. "Moved task Fix the ring to Done") with a preview of text being written, and for connector tools the connector's logo and name, the action, and its arguments as a readable list. Chat has no filesystem or shell tools — those belong to the <a href="agent.html">coding agent</a>, which has its own permission picker and a sandboxed shell.</p>
 
       <h2 id="personalities">Personalities &amp; writing style</h2>
@@ -298,6 +321,8 @@
           <tr><td><code>get_item</code></td><td>Full content of a note or task card by id</td></tr>
           <tr><td><code>search_notes</code></td><td>Find notes by keyword (full-text, title matches first) or by meaning (semantic); filter by project, folder or tag; also lists note templates</td></tr>
           <tr><td><code>search_tasks</code></td><td>Find task cards, with a <code>filter</code> for ready (unblocked), overdue or due-soon work</td></tr>
+          <tr><td><code>get_db_schema</code> / <code>query_db</code></td><td>Answer counts, totals and groupings with one read-only SQL query over your notes and tasks, optionally filtered by meaning</td></tr>
+          <tr><td><code>calculate</code></td><td>Do arithmetic exactly instead of leaving it to the model</td></tr>
           <tr><td><code>ensure_note</code></td><td>Idempotent create-or-update by title — prevents duplicate notes; can start from a template</td></tr>
           <tr><td><code>edit_note</code></td><td>Replace an exact string in a note, or append to it</td></tr>
           <tr><td><code>update_notes</code></td><td>Rename (updating wikilinks), move, tag, pin, or link notes to task cards — one or many at a time</td></tr>
@@ -313,6 +338,7 @@
           <tr><td><code>search_sessions</code> / <code>read_session</code></td><td>Search your earlier chats and coding sessions in this workspace — by meaning when embeddings are on, otherwise by words — and read the matching messages (read-only, never asks for approval)</td></tr>
           <tr><td><code>get_user_writing_style</code> / <code>update_user_writing_style</code></td><td>Read your writing style when drafting in your voice, and record a style preference you ask it to remember</td></tr>
           <tr><td><code>spawn_tasks_from_note</code> *</td><td>Read a PRD note and create structured task cards on the board</td></tr>
+          <tr><td><code>propose_tasks</code> *</td><td>Propose task cards as a preview under the reply; nothing is created until you press Create</td></tr>
           <tr><td><code>ask_questions</code> *</td><td>Present structured clarifying questions as an inline form; the AI waits for your answers before continuing</td></tr>
           <tr><td><code>suggest_connections</code> *</td><td>Emit suggested Knowledge Graph connections you can accept or dismiss with one click</td></tr>
 <!-- ROWS:END -->

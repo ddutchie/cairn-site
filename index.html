@@ -183,7 +183,10 @@
             <li>Find in note (<kbd>⌘F</kbd>) and search that shows where it matched — excerpts, "exact phrases" and -exclusions</li>
             <li>Choose Sans, Serif or Mono for your note text, in the editor, preview and PDF exports</li>
             <li>Notes changed by an agent, sync or another editor get an accent dot, and the changed lines are highlighted when you open them</li>
-            <li>Reusable templates with <code>{{date}}</code> / <code>{{title}}</code> placeholders — Meeting Notes, Weekly Review, Daily Standup starters</li>
+            <li>Reusable templates with <code>{{date}}</code> / <code>{{title}}</code> placeholders, shared across the workspace, with their own section in the notes list</li>
+            <li>AI that writes inside the note (<kbd>⌘J</kbd>) — the draft streams in place, and <kbd>Tab</kbd> keeps it as one undoable edit</li>
+            <li>Mark a note <code>#no-ai</code> and it never reaches any model, chat, agent, automation or MCP client</li>
+            <li>Collapsible <code>&lt;details&gt;</code>, link aliases and heading links, <code>%%hidden comments%%</code> and an Insert menu</li>
             <li>Export a note — or a whole project — to Markdown or PDF</li>
             <li>AI text actions: rephrase, summarize, expand, fix grammar, change tone, custom</li>
             <li>External edits to the <code>.md</code> file sync back automatically</li>
@@ -211,7 +214,9 @@
             <li>Filter by priority, assignee, tags, due date or "blocked", and save combinations as named views</li>
             <li>Project Overview shows what shipped this week and what is at risk, and writes a weekly review or daily brief note in one click</li>
             <li>Live "Agent" / "Needs you" status on cards with a running coding session</li>
-            <li>Quick capture from any app with <kbd>⌘⇧Space</kbd> — add a card or note without opening Cairn</li>
+            <li>Quick capture from any app with <kbd>⌘⇧Space</kbd> — it files itself, suggesting the project, note, cards and tags for you to check</li>
+            <li>Paste images into task descriptions, and assign cards to people from your People list</li>
+            <li>Project links on the Overview; rename, merge, archive and delete projects</li>
           </ul>
           <a href="docs/board.html" class="btn btn-docs" style="margin-top: 12px;">Read the board
             docs</a>
@@ -258,7 +263,10 @@
               automatically</li>
             <li>Subagents — the agent can spawn focused child agents for deep sub-tasks; each subagent is collapsible
               inline</li>
-            <li>Context usage ring — visual token counter in the chat header so you always know where you stand</li>
+            <li>Context usage ring — visual token counter in the chat header, broken down by system prompt, tools, skills and conversation</li>
+            <li>Architecture tab — a map of your codebase's parts and imports, with health findings and descriptions the agent writes as it works</li>
+            <li>Sessions live beside the editor, with a Touched tab for what each one changed and a "Needs you" button on every view when one is waiting</li>
+            <li>Optional git worktree per session, so agents running side by side never edit the same files</li>
             <li>Runs on Cairn's own agent engine, shared with chat and automations — works with any OpenAI-compatible,
               Responses or Anthropic Messages endpoint, plus local servers like Ollama, LM Studio and llama.cpp</li>
             <li>Sandboxed shell — on macOS and Linux the agent's commands can only write inside the working directory; anything wider asks you every time</li>
@@ -292,7 +300,11 @@
             <li>Reasoning streams — watch the model think in collapsible blocks, with a token-usage ring</li>
             <li>Subagents — route research and writing through focused child agents to save tokens</li>
             <li>Side-by-side previews — click a note or task reference to open it next to the chat</li>
-            <li>Chat thread history — browse and resume past conversations</li>
+            <li>Chat thread history — browse and resume past conversations, grouped by topic and searchable inside messages (<kbd>⌘K</kbd> finds chats too)</li>
+            <li>Answers about your notes come with numbered source chips that open the note at the quoted section</li>
+            <li>Task ideas appear as a preview you edit and confirm before anything is created</li>
+            <li>Voice mode — talk to the chat and hear the answer, with listening and the voice running on your computer</li>
+            <li>Asks before your notes go to a new cloud provider, once per provider</li>
           </ul>
           <a href="docs/ai-chat.html" class="btn btn-docs" style="margin-top: 12px;">Read the AI chat docs</a>
         </div>
@@ -388,7 +400,7 @@
             <li>Decisions as answer buttons, drafts on the answers, to-dos, and an FYI lane — most urgent first</li>
             <li>Day strip with meetings and free time, plus per-project counts of what's due, overdue or stale</li>
             <li>Answer, edit a draft, or send a reply without leaving Today — every send waits for your approval</li>
-            <li>Open items carry over to tomorrow; 30 days of briefs stay browsable from the history rail</li>
+            <li>Open items carry over to tomorrow, items you tick stay ticked, and overlapping meetings get their own rows; 30 days of briefs stay browsable from the history rail</li>
             <li>Read-only by design — the run never sends, posts or edits anything on its own</li>
           </ul>
           <a href="docs/today.html" class="btn btn-docs" style="margin-top: 12px;">Read the Today docs</a>
@@ -475,7 +487,7 @@
           <h2>Your project, reachable from any AI client</h2>
           <p>Cairn ships a bundled MCP server. Connect Claude Desktop, OpenCode, Cursor — or any MCP-compatible client —
             and give your AI direct read/write access to your notes and tasks.</p>
-          <p>Writes appear in the Cairn UI instantly. No restart, no sync delay. 21 consolidated tools — including <code>edit_note</code>
+          <p>Writes appear in the Cairn UI instantly. No restart, no sync delay. 26 consolidated tools — including <code>edit_note</code>
             for surgical edits — let the AI replace exactly what changed, without re-sending the whole document.</p>
           <a href="docs/mcp.html" class="btn btn-docs" style="margin-top: 12px;">Read the MCP docs</a>
         </div>
