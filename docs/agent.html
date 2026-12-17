@@ -94,6 +94,8 @@
         <a href="#external-agents" class="sidebar-anchor">External workspace</a>
         <a href="#code-directory" class="sidebar-anchor">Code directory</a>
         <a href="#registering" class="sidebar-anchor">Registering agents</a>
+        <a href="#agent-view" class="sidebar-anchor">The Agent view</a>
+        <a href="#architecture" class="sidebar-anchor">Architecture</a>
         <a href="idea-flow.html" class="sidebar-link">Idea Flow</a>
         <a href="knowledge-graph.html" class="sidebar-link">Knowledge Graph</a>
         <a href="calendar.html" class="sidebar-link">Calendar</a>
@@ -119,7 +121,7 @@
       </div>
 
       <h1>Agent Workspace</h1>
-      <p class="docs-lead">Cairn ships a built-in stateful coding agent and a terminal workspace for external CLI agents. Both are accessible from the Agent view (<kbd>⌘5</kbd>) and integrate directly with your board tasks and notes.</p>
+      <p class="docs-lead">Cairn ships a built-in stateful coding agent and a terminal workspace for external CLI agents. Both are accessible from the Agent view (<kbd>⌘6</kbd>) and integrate directly with your board tasks and notes.</p>
 
       <h2 id="two-modes">Two agent modes</h2>
       <p>The Agent view supports two ways of working:</p>
@@ -164,7 +166,7 @@
       <p>For work with three or more steps the agent keeps a live todo list with its <code>todo_write</code> tool (<em>pending</em>, <em>in progress</em>, <em>completed</em>, <em>cancelled</em>, one in progress at a time). A collapsible dock above the input shows a compact <code>[2/5 todos · current task]</code> summary that expands to the full checklist. Todos are saved per session and restored when you resume it.</p>
 
       <h3 id="approvals">Approvals</h3>
-      <p>A <strong>permission picker</strong> under the input, next to the model picker, controls how much the agent asks before acting. You can change it before the first message or between turns; it applies from the next turn.</p>
+      <p>A <strong>permission picker</strong> under the input, next to the model picker, controls how much the agent asks before acting. You can change it before the first message or between turns; it applies from the next tool call, including in running subagents, rather than waiting for the next message. Approval cards already waiting still need a response, and the mandatory safety checks stay in place.</p>
       <ul>
         <li><strong>Ask</strong> — the agent asks before editing files, running commands (other than a short list of harmless read-only ones such as <code>ls</code>, <code>pwd</code>, <code>git status</code>, <code>git diff</code> and <code>git log</code>), deleting Cairn items, or calling external tools. Reads, and writes to your Cairn notes, tasks and board, run without asking.</li>
         <li><strong>Allow all</strong> — runs everything without asking, except calls to external connector tools, which still ask.</li>
@@ -195,6 +197,7 @@
       <p>A small ring in the agent chat header shows how much of the model's context window the current session is using. The ring fills as the conversation grows and turns red when usage is high. The context window size is detected automatically from the models.dev catalog, or set manually in <strong>Settings → AI → Coding Agents → Context window</strong> (presets 8k, 32k, 128k and 200k tokens).</p>
       <p>When usage reaches 80% of the space left for the conversation (the context window minus the room reserved for the reply), the agent automatically compacts the context. It summarises the older part of the conversation with a background model call and keeps the most recent messages verbatim, and old bulky tool output is pruned. The full conversation history is always preserved in the session log; only what is sent to the model is trimmed.</p>
       <p>Type <code>/compact</code> in the chat input to trigger compaction on demand at any time — useful before starting a large task to free up context space.</p>
+      <p>The ring breaks down what each request was really made of: system prompt, project instructions, tool definitions, connector tools, skills, the conversation and tool results, measured from the request and scaled to the provider's own count. Expanded tool calls show about how many tokens the call and its result add to the context. To inspect a request in full, turn on <strong>Save model requests</strong> in <strong>Settings → Agent</strong>: each request sent to the model is saved as JSON in the session folder (never with the API key), and <strong>Show last request</strong> in the ring opens the newest.</p>
 
       <h3>Automatic retry</h3>
       <p>Transient API errors — rate limits, overloaded responses, and server errors — are retried automatically without ending the session. The agent retries up to five times with exponential backoff (starting at half a second and capped at ten seconds) and shows the retry in the status bar. Clicking the stop button cancels any in-progress retry immediately.</p>
@@ -303,6 +306,41 @@ the release notes in the project's established style.
         <p>All file reads and writes are validated against the registered code directory. The agent cannot read, write, or list files outside that path. Shell commands run with the code directory as the working directory, inside the <a href="#sandbox">shell sandbox</a>. Secret-bearing files such as <code>.env</code> and private keys always ask for approval; env <em>templates</em> like <code>.env.example</code> stay readable.</p>
       </div>
 
+      <h2 id="agent-view">The Agent view</h2>
+      <p>Coding sessions live in the Agent view (<kbd>⌘6</kbd>): the file tree and editor in the middle, and the session in a column beside them, with external CLI agents as tabs next to it. The chat drawer shows only chats, and opening the Agent view no longer opens it. Opening the chat while you are here floats it over the editor instead of squeezing the session; <kbd>Esc</kbd> closes it. In a narrow window the file tree folds away first (<strong>Show files</strong> brings it back), and in a very narrow one the agent and the workbench take turns, with an <strong>Agent | Workbench</strong> switch.</p>
+      <ul>
+        <li><strong>Each project keeps its own session.</strong> Switching projects shows the session that project last had open (or its newest). A session keeps its output while you look at another project, pop it out or close the automation Develop window mid-run.</li>
+        <li><strong>Touched tab</strong> — lists what the shown session changed: files it wrote or edited, and notes and tasks it created or updated, each with <strong>Open</strong> and <strong>View diff</strong>.</li>
+        <li><strong>Diff tab</strong> — starts on the files the session changed (<strong>This session</strong>), with <strong>All changes</strong> for the rest of the working tree. Parallel sessions share one folder, so the full diff mixes their work.</li>
+        <li><strong>Notes, tasks and people the agent links to</strong> open as tabs in the workbench, beside the session. A single click on a file or link opens a preview tab (in italics) that the next one replaces; double-click the tab, use <strong>Keep open</strong>, or start editing to keep it. <strong>Open in Notes</strong> (or Board, People) on the tab goes to the full view.</li>
+        <li><strong>Focus mode</strong> (the button in the session header) hides the file tree and shell, puts the conversation in a readable column and keeps the open tabs in a panel on the right. Each window remembers it.</li>
+        <li><strong>Chat and agent together</strong> — a chat forked into an agent session links to it (<strong>Continued in Agent</strong>), and the session links back (<strong>Started from chat</strong>). Jumping to a session from a board badge, notification or the sidebar adds a <strong>Back to Board</strong> (or whichever view) link.</li>
+      </ul>
+
+      <h3 id="needs-you">Needs you</h3>
+      <p>Whenever an agent session is waiting for an approval or an answer, a <strong>Needs you</strong> button appears in the top bar on every view. It names the project and the ask, lets you allow or deny a simple approval in place, and opens the session otherwise. When Cairn is in the background you also get a system notification (secrets in the command are hidden), and screen readers hear the ask. In the sidebar, sessions waiting on you are listed first and the <strong>Agent</strong> switch shows a dot. The approval card stays docked above the message box, including approvals raised by a subagent.</p>
+      <p>The <strong>Conversations</strong> list in the sidebar has a <strong>Chats | Agent</strong> switch on projects with a code folder: Agent lists running sessions first, then recent ones, and searching covers both.</p>
+
+      <h3 id="worktrees">A git worktree for each session</h3>
+      <p>In <strong>Project settings → Agent sessions</strong> a project can give each agent session its own git worktree. Each session then works on its own branch in a separate copy of the repository, so sessions running at the same time never edit the same files. The file tree, Diff, Git tab and new shells follow the session you're looking at, and the session shows its branch and what it has changed, with <strong>Merge into the base branch</strong>, <strong>Remove worktree</strong> (keeping the branch) and <strong>Discard</strong>. Deleting a session keeps its branch, with any unfinished work committed to it. When you spawn an agent from a task, or start one with <strong>New session</strong>, a <strong>New worktree</strong> switch decides for that session alone.</p>
+      <p>A <strong>folder switch</strong> in the workbench bar picks which folder the file tree, editor, Diff, Git and shell work in: your main checkout or any session's worktree. It follows the session you're looking at, or stays on the folder you pick. Open files and shells belong to their folder, and each folder keeps its own shells running.</p>
+
+      <h2 id="architecture">Architecture: the codebase map</h2>
+      <p>The <strong>Architecture</strong> tab turns the folder's index into a map you can read at a glance. Cairn indexes the code (respecting <code>.gitignore</code>), links files by their imports, and groups them into <strong>parts</strong>, one per folder or module.</p>
+
+      <figure class="docs-screenshot">
+        <img src="../assets/screenshots/docs/agent-architecture.png" alt="The Architecture tab showing the Parts map and a Health list of hotspots, import cycles and large files" onerror="this.closest('figure').style.display='none'">
+        <figcaption>The Parts map: arrows point toward dependencies, with descriptions and Health findings beside it.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Parts</strong> (the default) — layered boxes with the foundations at the bottom. Arrows show import direction, two arrowheads mean the parts import each other, and hovering or focusing a part highlights its direct connections. A red link marks a file-level import cycle. Drill into a part to see its folders and files, what uses it and what it uses.</li>
+        <li><strong>Health</strong> — import cycles, files that change often and are large (hotspots), very large files, hubs many files depend on, and files nothing imports.</li>
+        <li><strong>Descriptions</strong> — click a part or file to read or edit a one-sentence description. The coding agent (and MCP clients, through <code>codebase_map</code> and <code>codebase_annotate</code>) fill these in as they work. For supported languages Cairn flags a description as out of date when the file's structure changes; a description you wrote yourself is kept.</li>
+        <li><strong>Matrix, Graph and List</strong> — a dependency matrix, a file-level spotlight graph, and the symbol list with references.</li>
+      </ul>
+      <p>Indexing shows its progress over the view. It also maps HTML files and static sites, groups Unreal Engine projects and plugins by module, and follows C and C++ includes. When the Agent view is on a session's worktree it says so if the map is of the main checkout instead. <strong>Reindex</strong> rebuilds it.</p>
+
       <h2 id="external-agents">External agent workspace</h2>
       <p>The external agent workspace is a three-pane layout for running CLI tools in a live terminal:</p>
       <ul>
@@ -400,7 +438,10 @@ the release notes in the project's established style.
 
       <h2>Keyboard shortcuts</h2>
       <ul>
-        <li><kbd>⌘5</kbd> / <kbd>Ctrl+5</kbd> — open Agent view</li>
+        <li><kbd>⌘6</kbd> / <kbd>Ctrl+6</kbd> — open Agent view</li>
+        <li><kbd>⌘L</kbd> / <kbd>Ctrl+L</kbd> — focus the agent's message box and add the code selected in the editor; <kbd>Esc</kbd> in an empty box goes back to the editor</li>
+        <li><kbd>⌘J</kbd> / <kbd>Ctrl+J</kbd> — hide or show the shell under the editor</li>
+        <li><kbd>⌘⇧[</kbd> / <kbd>⌘⇧]</kbd> — move between session tabs</li>
         <li><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd> — save the active file in the editor</li>
         <li><kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — find/replace panel in the editor (when editor is focused)</li>
         <li><kbd>⌘⇧F</kbd> / <kbd>Ctrl+⇧F</kbd> — toggle filename search in the file tree</li>

@@ -14,23 +14,16 @@ to re-read the whole changelog history — only the delta since the last sync.
 
 ---
 
-## Last synced app version: **v3.2.4** (People, held for launch)
+## Last synced app version: **v3.3.9** (pending release; app `package.json` is 3.3.8)
 
-- **Sync date:** 2026-11-19
-- **App `package.json` version at sync time:** 3.2.3 (changelog v3.2.4 pending)
-- **Site pages touched this pass:** People pass (unmerged until the 3.3.0 launch): `docs/people.html` (new), `index.html` (People row), `docs/mcp.html` + `docs/ai-chat.html` + `docs/agent.html` (`people` tool), all docs sidebars. Earlier pass: `docs/today.html` (new), `index.html` (Today feature row, MCP tool count 19→20), `docs/mcp.html` (`get_today` section, tool count 19→20), `docs/ai-chat.html` + `docs/agent.html` (`get_today` rows), `docs/index.html` (onboarding rewrite, numbered shortcuts, Today mention), `docs/automations.html` (Today callout), `docs/usage.html` (Today brief source), all docs sidebars (Today link). `changelog.html` needs no edit (it renders GitHub releases live). Agent / AI Chat engine pages were handled by a separate pass.
-- **Screenshots:** regenerated with the v3.2.0 mock (new `today.png` light + dark; `usage.png` now populated via a `threads` rollup in the fixture).
-- **Still to do elsewhere:** `docs/agent.html` has a "Dashboards" next-page card; `docs/ai-chat.html` lists the removed `*_dashboard` tools (both pre-existing from the v3.1.8 pass).
-- **Site pages touched this pass:** `index.html`, `docs/index.html`, `docs/dashboards.html`
-  (rewritten as a "removed in 3.1.3" notice), `docs/notes-editor.html`, `docs/board.html`,
-  `docs/calendar.html`, `docs/idea-flow.html`, `docs/knowledge-graph.html`, `docs/insights.html`,
-  `docs/usage.html`, `docs/automations.html`, `docs/workspace.html`, `docs/prd-generator.html`.
-  (`docs/mobile.html` was written in this pass, then deleted when Mobile Access was removed.) `changelog.html` needs no edit (it renders GitHub releases live).
-  Agent / AI Chat / External Tools / MCP pages were handled by separate passes.
-- **Still to do elsewhere:** `docs/agent.html`, `docs/ai-chat.html`, `docs/external-tools.html`,
-  `docs/mcp.html` still carry a sidebar link to `dashboards.html` (page kept as a removal notice, so
-  not dead); `docs/agent.html` has a "Dashboards" next-page card; `docs/ai-chat.html` lists the removed
-  `*_dashboard` tools.
+- **Sync date:** 2026-12-17
+- **Site pages touched this pass:** `docs/agent.html` (new "The Agent view", "Needs you", worktrees, Architecture sections; context ring breakdown; ⌘6 shortcut fix), `docs/ai-chat.html` (answers from notes, task preview, voice mode, AI privacy, topic grouping and search, titles, approvals mid-turn), `docs/notes-editor.html` (AI writing ⌘J, #no-ai, Turn into tasks, template section, extra markdown), `docs/workspace.html` (project links, archive/delete/rename, workspaces on this computer, S3 and project-scoped sync), `docs/board.html` (Quick capture Auto, images, people assignee), `docs/today.html`, `docs/people.html`, `docs/external-tools.html` (tool groups), `docs/index.html` (Getting Started: "Next release" badges removed, S3), `index.html`, `docs/_tools.json` (+ `codebase_map`, `codebase_annotate`, `propose_tasks`, `get_db_schema`, `query_db`, `calculate`), `docs/_nav.json` anchors.
+- **Screenshots:** every standard shot regenerated (light + dark); new `docs/agent-architecture.png` (Parts map + Health) from a seeded codebase map in `tests/fixtures/screenshot-fixture.ts`.
+- **Held for app PR 455:** the three SQL/calculator tools. If PR 455 is not released with 3.3.9, revert those rows in `_tools.json` and re-run the sync.
+- **Deliberately left out:** arcade games and mobile (everything in 3.3.0 Arcade, 3.3.3 and the arcade lines elsewhere; mobile sync removal); What's New card (not wanted); dependency bumps, release-build fixes, Linux/Windows CLI-launch fixes, Electron/CI items; small MCP bug fixes (`create_task`, `ensure_note`); the `---js` frontmatter security fix and note-write failure handling (no user-facing doc surface); font/image extension fix on Linux; voice speech-formatting details (summarised only); Settings UI polish in 3.3.9 (date/time pickers, popovers). Dropbox sync is mentioned lightly because the sign-in stays disabled until the app is registered.
+- **Still missing screenshots:** project Overview with links, Notes Templates section, grouped conversations, Needs you, a populated Agent session (the fixture has no coding-session transcript), the Touched tab.
+
+---
 
 ---
 
@@ -85,6 +78,13 @@ to re-read the whole changelog history — only the delta since the last sync.
 | **People** layer (people list, person page, 1:1 prep, relationships + org chart, @ mention, migration, privacy, `people` tool) | v3.2.4 (launch 3.3.0) | `docs/people.html` (dedicated page), `index.html` |
 | Own agent engine replaces DeepSeek harness; sandboxed shell | v3.1.8 | `index.html`, `docs/index.html` (agent page handled separately) |
 | Shorter 5-step onboarding; view shortcuts re-numbered (Board ⌘3 … Agent ⌘6, Graph ⌘8, Insights ⌘9) | v2.7.6, v3.0.0 | `docs/index.html`, `docs/board.html`, `docs/calendar.html`, `docs/knowledge-graph.html`, `docs/insights.html`, `docs/idea-flow.html` |
+| **Agent view** (sessions beside editor, Touched, Needs you, Focus mode, git worktrees, folder switch, Chats\|Agent sidebar switch) | v3.3.1, v3.3.7 | `docs/agent.html`, `index.html` |
+| **Architecture** codebase map (Parts, Health, descriptions, `codebase_map` / `codebase_annotate`) | v3.3.0–v3.3.2 | `docs/agent.html`, `docs/mcp.html`, `index.html` |
+| Project links, delete / archive / rename / merge projects, Tools row | v3.3.0, v3.3.5 | `docs/workspace.html`, `index.html` |
+| Templates section, AI writing (⌘J), #no-ai, Turn into tasks, extra markdown | v3.3.3, v3.3.5, v3.3.7 | `docs/notes-editor.html`, `index.html` |
+| Chat: note sources, task preview, voice mode, AI privacy, topic grouping, search in messages | v3.3.5, v3.3.7 | `docs/ai-chat.html`, `docs/index.html`, `index.html` |
+| Quick capture Auto, board images, people assignee | v3.3.3, v3.3.7, v3.3.8 | `docs/board.html`, `index.html` |
+| Sync via S3 bucket / Dropbox, project scope, join from sync folder, workspace switcher | v3.3.7 | `docs/workspace.html`, `docs/index.html` |
 | Device Sync (desktop side; needs unreleased mobile app) | v2.4.0–v2.4.14 | Mentioned lightly only — **held back until mobile ships** |
 
 ---
@@ -109,6 +109,8 @@ to re-read the whole changelog history — only the delta since the last sync.
 | 2026-11-19 | v3.2.4 | People pass: new `docs/people.html`, `people` tool in MCP/chat/agent tables, homepage row, sidebars, four People screenshots (light + dark). Held on `feat/people-docs` until launch. |
 | 2026-11-20 | v3.3.0 (partial) | Tool list only: `people` row covers teams, `archive`, `merge`, `team_upsert`/`team_delete` and ended relationships (no longer "only when the People feature is on"); `_tools.json` version v3.3.0. New "Instructions for agents" section on `docs/mcp.html` (the server now sends its workflow at connect). Screenshots regenerated with the teams fixture. Tool set unchanged vs the app exporter. The rest of v3.3.0 (new People pictures, mobile sync removal) still to fold in, so "Last synced" stays v3.2.4. |
 | 2026-11-20 | v3.3.0 (partial) | People page expanded: Preview callout replaced (People is in the sidebar, ⌘7); list groupings; Teams, Who manages whom and "Pictures of your people" sections (org chart by team, Relationships, Time zones, Rhythm, Bridges, Map and Globe); merging duplicates; people tool line. Eight new People screenshots (light + dark) from `tests/e2e/screenshots.spec.ts`. `_views.json` refreshed: People takes ⌘7, Graph ⌘8, Insights ⌘9, Automations unnumbered. Mobile sync removal still not covered. |
+| 2026-12-17 | v3.3.9 (pending) | Full catch-up v3.2.5 → v3.3.9, see "Last synced" above. Earlier same-day row follows: |
+| 2026-12-17 | v3.3.9 (pending, tools only) | Tool list only: `get_db_schema`, `query_db` (with `near`) and `calculate` added in a new "Questions and maths" section of `docs/mcp.html`, one row each in `docs/ai-chat.html`, tool count 21→24 on `mcp.html` and `index.html`. Not yet on the site and still missing from `_tools.json`: `codebase_map`, `codebase_annotate` (coding/MCP) and `propose_tasks` (chat). Held until app PR 455 is released. |
 | 2026-12-11 | (no version bump) | Getting Started rewritten as a numbered setup walkthrough (install, folder, project, AI model, tools, views, voice, first day, second computer). Steps from unreleased work (3.3.7 voice; onboarding, iPhone setup and workspace join from open PRs 409–411) carry a "Next release" badge. New `docs/_flags.json`: the iPhone step (Step 10) sits in a `mobile` flag region, off until the app launches. Workspace & Files no longer suggests keeping the workspace folder in iCloud Drive or Dropbox; it points to Device sync. |
 |---|---|---|
 | 2026-11-17 | v3.2.0 | Today pass: new `docs/today.html`, Today links in all sidebars, homepage row, `get_today` in MCP/chat/agent docs, MCP count 19→20, onboarding + shortcuts refresh, regenerated screenshots (incl. `today.png`, fixed blank `usage.png`). |

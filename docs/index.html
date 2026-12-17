@@ -126,11 +126,6 @@
       <h1>Getting Started</h1>
       <p class="docs-lead">A step-by-step walkthrough, from download to a workspace that's set up the way you like: install Cairn, pick a folder, make your first project, connect an AI model and your tools, choose your views, and (if you want) talk to Cairn and sync your other devices. Each step takes a minute or two.</p>
 
-      <div class="callout">
-        <div class="callout-title">Before you start</div>
-        <p>Some steps below are marked <span class="badge">Next release</span>. They describe setup that's built but not in a published release yet, so the version you download today may not show those screens. Everything else works in the current release.</p>
-      </div>
-
       <h2>What is Cairn?</h2>
       <p>Cairn is a local-first workspace that runs on your computer. It puts a markdown notes editor, a kanban board, an Idea Flow canvas and an AI chat panel in one desktop app. Notes are plain <code>.md</code> files and project data lives in a SQLite database, both in a folder you choose. Cairn itself sends nothing to a server: AI features talk only to the provider you set up.</p>
       <ul>
@@ -164,7 +159,7 @@
         <p>The database stays local. To use Cairn on another device, don't move the workspace into a cloud folder. Turn on Device sync instead, as described in <a href="#second-computer">Step 9</a>; it passes only a log of changes through the cloud folder.</p>
       </div>
       <p>Already use Obsidian? Pick your vault folder. Cairn shows an <strong>"Obsidian vault detected"</strong> hint, lets you leave folders out, and turns the vault's top-level folders into projects. You can undo the import on the next screen. See <a href="workspace.html#vault-import">Obsidian vault import</a> for the details.</p>
-      <p><span class="badge">Next release</span> If this computer is joining a workspace you already use on another computer, choose <strong>Join a workspace from another computer</strong> on this screen instead. <a href="#second-computer">Step 9</a> walks through it.</p>
+      <p>If this computer is joining a workspace you already use on another computer, choose <strong>Join a workspace from another computer</strong> on this screen instead. <a href="#second-computer">Step 9</a> walks through it.</p>
 
       <h2 id="first-project">Step 3: Your first project</h2>
       <p>A workspace holds projects, and each project has its own notes, board and canvas. During setup you can type a project name and pick an icon, or choose <strong>Start with a sample project</strong>, which makes a <em>Getting started</em> project with a welcome note and two cards to drag around.</p>
@@ -173,7 +168,7 @@
 
       <h2 id="ai-endpoint">Step 4: Connect an AI model</h2>
       <p>Chat, the editor's AI actions, Today, automations and the coding agent all use an AI provider you choose. Cairn works with any OpenAI-compatible endpoint and can also use the OpenAI Responses and Anthropic Messages APIs. API keys are kept in your system keychain, not in the workspace.</p>
-      <p>Add a provider in <strong>Settings → Models</strong>, or from the dialog that opens when you send a chat message without one. <span class="badge">Next release</span> Setup also gets its own <strong>Connect an AI model</strong> step right after your first project, with the same choices.</p>
+      <p>Add a provider in <strong>Settings → Models</strong>, or from the dialog that opens when you send a chat message without one. Setup has its own <strong>Connect an AI model</strong> step right after your first project, with the same choices.</p>
       <h3>A hosted provider</h3>
       <ol>
         <li>Open <strong>Settings → Models</strong> and browse the ready-made providers (OpenAI, Anthropic, OpenRouter, Mistral and others), or add one by hand with its base URL</li>
@@ -196,11 +191,11 @@
         <li>Switch on the connections you want. New ones start switched off.</li>
         <li>Optionally, attach a tool to just one project so it only shows up there</li>
       </ol>
-      <p><span class="badge">Next release</span> Setup gets a skippable <strong>Connect your tools</strong> step with the same <strong>Browse connectors</strong> button.</p>
+      <p>Setup has a skippable <strong>Connect your tools</strong> step with the same <strong>Browse connectors</strong> button.</p>
       <p>It works the other way too: <strong>Settings → Connect other agents</strong> lets Claude Desktop, Cursor, OpenCode and other MCP clients read and write your workspace. See <a href="external-tools.html">External Tools</a> and <a href="mcp.html">MCP Server</a>.</p>
 
       <h2 id="views">Step 6: Choose your views</h2>
-      <p>Every project has an Overview and Notes. The other views (Board, Calendar, Idea Flow, Agent, People, Knowledge Graph, Insights, Automations, Usage and Today) can be hidden if you won't use them, which keeps the sidebar short. Change this any time in <strong>Settings → Sidebar &amp; views</strong>. <span class="badge">Next release</span> Setup gets a <strong>Choose your views</strong> step for this.</p>
+      <p>Every project has an Overview and Notes. The other views (Board, Calendar, Idea Flow, Agent, People, Knowledge Graph, Insights, Automations, Usage and Today) can be hidden if you won't use them, which keeps the sidebar short. Change this any time in <strong>Settings → Sidebar &amp; views</strong>. Setup has a <strong>Choose your views</strong> step for this.</p>
       <p>Numbers follow the sidebar from top to bottom, so hiding a view shifts the shortcuts below it.</p>
 <!-- VIEWS:START -->
       <table class="tool-table">
@@ -224,7 +219,7 @@
       </table>
 <!-- VIEWS:END -->
 
-      <h2 id="voice">Step 7: Talk to Cairn (optional) <span class="badge">Next release</span></h2>
+      <h2 id="voice">Step 7: Talk to Cairn (optional)</h2>
       <p>Voice mode lets you speak to the chat panel and hear the answer. It's off by default.</p>
       <ol>
         <li>Open <strong>Settings → Voice</strong> and turn on voice mode (setup will also offer a <strong>Talk to Cairn</strong> step)</li>
@@ -244,7 +239,7 @@
         <li><strong>Hand work to the agent:</strong> set a code folder on a project, then spawn the Cairn Agent from a card. See <a href="agent.html">Agent Workspace</a>.</li>
       </ul>
 
-      <h2 id="second-computer">Step 9: A second computer <span class="badge">Next release</span></h2>
+      <h2 id="second-computer">Step 9: A second computer</h2>
       <p>Cairn keeps your computers in step through a folder that a cloud service already syncs for you, such as iCloud Drive, Dropbox or Syncthing. Only a log of changes (and attached images) goes through that folder. Each computer keeps its own database and workspace folder, so nothing is merged into one shared file.</p>
       <ol>
         <li>On the computer you already use, open <strong>Settings → Device sync</strong>, choose <strong>Choose folder…</strong> and pick a folder your cloud service syncs. The first sync copies your whole workspace into it; after that only changes go through.</li>
@@ -253,6 +248,7 @@
         <li>Choose the sync folder, pick the workspace and click <strong>Join</strong>, then pick an empty folder on this computer to keep it in</li>
       </ol>
       <p>The joined workspace gets its own folder next to any others on that computer. <strong>Settings → General</strong> lists the workspaces on the computer and switches between them.</p>
+      <p>No shared folder? <strong>Settings → Device sync</strong> can also use your own S3-compatible bucket (Cloudflare R2, Backblaze B2, Supabase Storage, Amazon S3 or MinIO): choose <strong>Add a bucket</strong>, pick the service and paste the bucket name and an access key. Joining a workspace can look in the bucket too. You can also choose which projects each computer keeps, under <strong>Projects on this computer</strong>.</p>
       <p>If two devices edit the same note before they sync, Cairn keeps the other edit as a "conflicted copy" note, so nothing is lost.</p>
 
 <!-- FLAG:mobile:START --><template data-flag="mobile">

@@ -158,7 +158,8 @@
       <p>Click any card to open its detail view — as a modal, or in a panel beside the AI chat when the chat is open (both share one implementation, so they stay in sync). From the detail view you can:</p>
       <ul>
         <li>Edit the title and markdown description</li>
-        <li>Set priority, due date, and assignee</li>
+        <li>Set priority, due date, and assignee. The assignee field suggests your <a href="people.html">People</a>: picking one links the card to that person, so it appears on their timeline and follows a rename or merge. You can still type any other text.</li>
+        <li>Paste or drop images into the description, like in notes. They show in the task and in the expanded card, and sync to your other computers.</li>
         <li>Add or remove tags</li>
         <li>Link notes to the card (bidirectional — the note knows its card, the card knows its note)</li>
         <li>Add or clear task <a href="#dependencies">dependencies</a></li>
@@ -189,6 +190,7 @@
       <h2 id="overview-delivery">Shipped this week &amp; at risk</h2>
       <p>Cards now record when they were finished (when they enter a Done column; cleared if you move them back out, kept when archived). The project Overview uses this to show everything finished in the last 7 days, plus an <strong>At risk</strong> list of open cards that need attention: overdue, blocked by an open card while due within 3 days, or sitting in In Progress / Review with no updates for a week. The Overview header also has a button that writes a <strong>weekly review</strong> or <strong>daily brief</strong> note into the project's <code>Reviews</code> folder — what shipped, what is at risk, the next unblocked cards by priority, and wikilinks to every note touched in the period.</p>
       <p>You can also add cards from anywhere with <strong>Quick capture</strong> — <kbd>⌘⇧Space</kbd> (Ctrl+Shift+Space on Windows/Linux) or the tray menu — which drops a card in a project's Backlog (or To Do).</p>
+      <p>Quick capture files itself. Its <strong>Auto</strong> mode (the default) takes anything you type or paste and suggests the project, a note and/or cards (with due dates and priority), tags and links to related notes. You check or change each part before it's saved, and <strong>Undo</strong> removes what it made. With no AI set up, or a slow or failed reply, it suggests a plain note in the closest project. <strong>Card</strong> and <strong>Note</strong> still work as before, and Quick Capture remembers the mode you last used.</p>
 
       <h2 id="archive">Archive</h2>
       <p>Right-click a card and choose <strong>Archive</strong> to collapse it into a hidden section at the bottom of its column. Expand the section to review archived cards and <strong>restore</strong> any of them back to active. Archiving keeps a completed board tidy without deleting history; archived cards are excluded from the Calendar's overdue tracking and the "ready"/"due" task lists.</p>

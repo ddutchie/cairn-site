@@ -426,6 +426,7 @@
         <a href="#find-search" class="sidebar-anchor">Find &amp; search</a>
         <a href="#templates" class="sidebar-anchor">Templates</a>
         <a href="#export" class="sidebar-anchor">Export</a>
+        <a href="#ai-write" class="sidebar-anchor">AI writing</a>
         <a href="board.html" class="sidebar-link">Board</a>
         <a href="ai-chat.html" class="sidebar-link">AI Chat</a>
         <a href="agent.html" class="sidebar-link">Agent Workspace</a>
@@ -828,6 +829,16 @@
         </tbody>
       </table>
 
+      <h2 id="rich-markdown">More markdown Cairn renders</h2>
+      <ul>
+        <li><strong>Insert menu</strong> in the editor for callouts, diagrams, math, tables and more.</li>
+        <li><strong>Collapsible sections</strong> with <code>&lt;details&gt;&lt;summary&gt;</code>.</li>
+        <li><strong>Link aliases and headings</strong> — <code>[[Note title|shown text]]</code>; <code>[[Note#Heading]]</code> opens the note at that heading and <code>[[#Heading]]</code> jumps within the note. A <code>![[Note]]</code> embed is a clean link.</li>
+        <li><strong>Hidden comments</strong> — <code>%%like this%%</code> stays in the note but isn't shown when it is read.</li>
+        <li><strong>Emoji codes</strong> such as <code>:rocket:</code> show as emoji, and removing a number from a numbered list renumbers the rest.</li>
+        <li>Chat renders the same callouts, <code>$$</code> math, <code>==highlights==</code>, image embeds and <code>&lt;details&gt;</code> as notes do.</li>
+      </ul>
+
       <h2 id="ai-actions">AI text actions</h2>
       <p>The AI row in the toolbar applies to the current selection. All actions require text to be selected except <strong>Custom</strong> when the cursor is in a line.</p>
       <table class="syntax-table">
@@ -841,11 +852,20 @@
           <tr><td>Custom…</td><td>Type your own instruction — the AI applies it to the selection</td></tr>
         </tbody>
       </table>
-      <p>AI text actions require an AI endpoint to be configured in <strong>Settings → AI → Chat</strong>. See <a href="ai-chat.html">AI Chat</a> for setup instructions.</p>
+      <p>AI text actions require an AI endpoint to be configured in <strong>Settings → AI → Chat</strong>. See <a href="ai-chat.html">AI Chat</a> for setup instructions. Their result now streams in place like AI writing below, instead of replacing your text straight away.</p>
+
+      <h3 id="ai-write">AI writing inside the note</h3>
+      <p>Press <kbd>⌘J</kbd> (<kbd>Ctrl+J</kbd>), or <strong>Write</strong> in the selection toolbar, and type what you want or pick a preset: continue writing, summarize the note, next steps, rephrase, shorter, expand, fix grammar. The draft streams in place, in a different colour, from the cursor or over the selected text. <kbd>Tab</kbd> or <strong>Accept</strong> keeps it as one undoable edit, <kbd>Esc</kbd> or <strong>Discard</strong> drops it, and typing a follow-up ("more formal") redrafts it. Typing in the note while it writes stops it. It reads the text around the cursor and your writing style and uses no tools.</p>
+
+      <h3 id="no-ai">Never send a note to AI</h3>
+      <p>The <strong>AI-off</strong> button in a note's toolbar tags it <code>#no-ai</code> (you can add the tag yourself too). Chat, the coding agent, text actions, automations, the Today brief, Quick Capture, Idea Flow summaries, writing-style samples and the MCP server for other agents all leave that note out, including with local models, and AI commit messages and PR descriptions leave out its changes. It still shows in the app and in search on your computer. The mark applies from now on: chats that already read the note keep that text.</p>
+
+      <h3 id="turn-into-tasks">Turn into tasks</h3>
+      <p><strong>Turn into tasks</strong> (also on the AI toolbar for selected text) shows the proposed tasks first. Edit titles, priority, due dates and details, untick any you don't want, and only the ones you keep are created, each linked to the note. Tasks already on the board start unticked.</p>
 
       <h2 id="templates">Reusable templates</h2>
-      <p>Save any note as a template and re-use it to spin up a fresh note with the same layout. The notes sidebar has a <strong>New from template</strong> menu — with a one-click <strong>Add starter templates</strong> for Meeting Notes, Weekly Review, and Daily Standup — plus <strong>Save current note as template</strong>.</p>
-      <p>Templates support placeholders filled in when you create a note: <code>{{date}}</code>, <code>{{time}}</code>, <code>{{weekOf}}</code>, <code>{{month}}</code>, <code>{{year}}</code>, and <code>{{title}}</code>. Templates are scoped per-project and kept out of the normal notes list. The assistant can start a note from a template too — just ask ("start my weekly review").</p>
+      <p>Save any note as a template and re-use it to spin up a fresh note with the same layout. Templates have their own <strong>Templates</strong> section at the bottom of the notes list: open one to edit it like any note, rename it from its title or delete it from its menu, and use the <strong>+</strong> next to Templates to start a blank one. The editor lists the placeholders — click one to insert it, hover to see what it fills in as — and <strong>New note from this</strong> creates a note from the template you're editing. The <strong>Insert</strong> menu has a <strong>From template</strong> section that fills a template in at the cursor. The built-in starter templates are gone; ones you already added stay.</p>
+      <p>Templates support placeholders filled in when you create a note: <code>{{date}}</code>, <code>{{time}}</code>, <code>{{weekOf}}</code>, <code>{{month}}</code>, <code>{{year}}</code>, and <code>{{title}}</code>. Templates are shared across the workspace — the template menu lists this project's first, then each other project's, and agents can use them from any project — and are kept out of the normal notes list. The assistant can start a note from a template too — just ask ("start my weekly review").</p>
 
       <h2 id="export">Export to Markdown &amp; PDF</h2>
       <p>A note's export menu offers <strong>Markdown</strong> and <strong>PDF</strong>. PDF exports carry a small running footer with the note title and page number. You can also export a <strong>whole project</strong> from the sidebar as a single Markdown document — its metadata, the board grouped by column, and every note, folder-sorted.</p>

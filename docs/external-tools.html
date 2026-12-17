@@ -162,6 +162,9 @@
       </ul>
       <p>Already have a Claude Desktop config entry? Paste its <code>{"command", "args", "env"}</code> block into the <em>Paste Claude Desktop entry</em> field and the form fills itself in. Local servers respect the same project scope, per-tool enable toggles and approval prompts as remote connectors. If a server exits before it connects, <strong>Test connection</strong> shows the tail of the server's own error output (for example a missing runtime or a sign-in message). When Cairn is launched from the Dock or Start menu it also looks for <code>node</code> in the usual fnm, Volta, nvm, asdf and Homebrew locations, so npm-installed servers still start.</p>
 
+      <h3>Tool groups and server instructions</h3>
+      <p>In <strong>Settings → Tools</strong>, a server's tools are grouped into <strong>Read</strong>, <strong>Write</strong>, <strong>Delete</strong> and <strong>Other</strong>, using the server's own hints and the tool names. Each group shows its token count and has a switch to turn the whole group on or off. The server's own instructions for the agent are listed with their token count, with a note when Cairn only sends the first 4 KB.</p>
+
       <h3>Per-tool enable / disable</h3>
       <p>Expand any connected MCP server and Cairn fetches its individual tools live, each with its description and a token-size badge measuring the full definition sent to the model (name, description and input schema). Switch off the ones you don't want — they're hidden from the AI everywhere that server is used, and blocked at execution time as a backstop. Because disabled tools are dropped from the definitions sent to the model, they also stop counting toward your context-window usage (visible in the chat token ring). The selection is stored per server, workspace-wide, and applies to both chat and the agent.</p>
 
