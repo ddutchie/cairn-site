@@ -212,7 +212,7 @@
   "calculate": {
    "kind": "Read",
    "section": "Questions and maths",
-   "desc": "Evaluate an arithmetic expression exactly (rational arithmetic, no floating-point drift): <code>+ - * / // ^ %</code>, parentheses, <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>avg</code>, <code>sqrt</code>, <code>pi</code> and more. Optional <code>decimals</code> sets the places a non-terminating answer is rounded to.",
+   "desc": "Evaluate an arithmetic expression exactly, with fractions instead of floating point, so <code>0.1 + 0.2</code> is <code>0.3</code>: <code>+ - * / // ^ %</code>, parentheses, <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>avg</code>, <code>sqrt</code> and more, and the constant <code>pi</code>. A square root of a non-square, a fractional power or <code>pi</code> can't stay exact, so that answer is marked approximate. Optional <code>decimals</code> sets the places a non-terminating answer is rounded to.",
    "short": "Do arithmetic exactly instead of leaving it to the model",
    "chatOnly": false,
    "noChat": false
